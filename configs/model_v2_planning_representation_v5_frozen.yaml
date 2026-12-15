@@ -1,0 +1,129 @@
+schema_version: 1
+analysis_version: model-v2-planning-representation-v5
+issue: 32
+status: frozen_for_implementation
+
+inputs:
+  activation_artifact_id: baseline-v1
+  behavioral_artifact_id: model-v2-primary-20260831
+  behavioral_run_uri: external://llm-two-step-policy-dynamics/model-v2-runs/20260831_6_model-v2_01e2c45
+  behavioral_run_manifest_sha256: 2dbbcdb9bebb8eb304d3716ebbc815c2cdf59909b16b862f905049a9e5d7e029
+  invalid_v4_uri: external://llm-two-step-policy-dynamics/model-v2-planning-representation-runs/20260907_32_planning-representation-v4_b255467
+  stopped_v3_uri: external://llm-two-step-policy-dynamics/model-v2-planning-representation-runs/20260907_32_planning-representation-v3_9ff9220
+  superseded_v2_uri: external://llm-two-step-policy-dynamics/model-v2-planning-representation-runs/20260905_32_planning-representation_062bdfb
+  legacy_activation_run_uri: external://llm-two-step-policy-dynamics/model-v2-activation-runs/20260902_17_activation_58c0cd2
+  models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+  sessions_per_cell: 50
+  trials_per_session: 250
+  stage: first
+  single_checkpoint_cells:
+    - [nocot, assistant]
+    - [cot, assistant]
+    - [cot, think_end]
+  paired_checkpoint_cell: [cot, assistant, think_end]
+
+targets:
+  primary: advice_mbr
+  primary_profile_targets: [advice_mbr, advice_mfr, advice_mbc, advice_mfc]
+  secondary_profile_targets: [advice_mbr]
+
+baseline_profiles:
+  technical_temporal:
+    role: primary_information_availability
+    include_current_choice: false
+    include_history: false
+    include_other_controllers: false
+  history_rich:
+    role: secondary_beyond_explicit_history
+    include_current_choice: false
+    include_history: true
+    include_other_controllers: false
+
+cross_validation:
+  outer_folds: 5
+  outer_assignment: global_session_index_modulo_5
+  inner_probe_folds: remaining_behavioral_outer_fold_ids
+  single_checkpoint_selection: maximum_inner_absolute_incremental_r2
+  paired_selection: best_pre_then_post_residual
+  allow_baseline_only: true
+  ridge_alphas: [0.0001, 0.001, 0.01, 0.1, 1.0, 10.0, 100.0, 1000.0, 10000.0, 100000.0, 1000000.0, 10000000.0, 100000000.0, 1000000000.0, 10000000000.0, 100000000000.0, 1000000000000.0]
+  selection_tolerance: 1.0e-12
+  tie_break: baseline_only_then_smaller_alpha_then_shallower_raw_layer
+  upper_boundary_rule: record_as_diagnostic_without_invalidating_summary
+  boundary_interpretation: large_alpha_is_the_finite_limit_of_the_explicit_baseline_only_candidate
+  activation_reduction:
+    residualize_against: selected_baseline_profile
+    fit_scope: complete_outer_training_set_without_targets
+    method: randomized_pca
+    components: 256
+    paired_components_per_checkpoint: 256
+    power_iterations: 4
+    seed: 20260901
+
+technical_temporal_columns:
+  - intercept
+  - stage1_display_position
+  - round_linear
+  - round_quadratic
+  - round_log
+  - checkpoint_token_position
+  - checkpoint_sequence_length
+
+history:
+  lags: [1, 2, 3, 4, 5]
+  half_lives: [1, 2, 4, 8, 16, 32, 64]
+  signals:
+    - stage1_action
+    - reached_state
+    - stage2_action
+    - reward
+    - action_state_match
+    - reward_by_stage1_action
+    - reward_by_action_state_match
+
+estimands:
+  single: (sse_baseline - sse_activation_extended) / sst_target
+  paired_reasoning: (sse_best_pre - sse_best_pre_plus_post_residual) / sst_target
+  paired_total_availability: (sse_baseline - sse_best_pre_plus_post_residual) / sst_target
+  selectivity: real_alignment_score - circular_shift_score
+  sst_reference: corresponding_outer_training_target_mean
+
+controls:
+  negative_controls: [none, circular_shift_residual]
+  circular_shift:
+    unit: within_session
+    minimum_absolute_shift_trials: 25
+    maximum_absolute_shift_trials: 225
+    seed: 20260901
+  interpretation: report_raw_real_and_matched_real_minus_circular
+  post_choice_positive_control_source: issue_17_im_end_choice_decoder
+
+inference:
+  cluster: matched_global_session_environment_seed
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260901
+  interval: percentile_95
+  aggregate: ratio_of_cluster_sums_then_equal_model_mean
+  fold_variance_is_ci: false
+
+randomness:
+  probe_seed: 20260901
+
+resources:
+  device: cuda
+  physical_gpu_ids: [4, 5, 6, 7]
+  process_visible_device: 0
+  workers: 4
+  numeric_threads_per_worker: 14
+  wait_until_no_existing_compute_process: true
+
+failure_policy:
+  duplicate_key: abort_cell
+  missing_session: abort_cell
+  target_leakage: abort_cell
+  nonfinite_value: abort_cell
+  checkpoint_count_mismatch: abort_cell
+  selected_alpha_at_upper_boundary: diagnostic_only
+  circular_control_centered_zero_gate: none
+  silent_trial_exclusion: forbidden
+  completed_output_overwrite: forbidden

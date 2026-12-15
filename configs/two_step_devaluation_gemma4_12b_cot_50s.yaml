@@ -1,0 +1,87 @@
+task_name: two_step_devaluation
+
+model:
+  model: hosted_vllm/gemma-4-12b-it
+  api_base: http://localhost:8001/v1
+  api_key: EMPTY
+  temperature: 1.0
+  top_p: 0.95
+  max_tokens: 20000
+  timeout: 900.0
+  max_retries: 5
+  disable_thinking: false
+  extra_body:
+    top_k: 64
+  model_path: ${MODEL_ROOT}/gemma-4-12b-it
+
+two_step:
+  conditions: [cot]
+  sessions: 50
+  training_rounds: 250
+  probe_rounds: 0
+  seed: 12345
+  history_window:            # full history
+  history_mode: full
+  shuffle_option_order: true
+  first_actions: [KIP, LUM]
+  states: [RED, BLUE]
+  second_actions:
+    RED: [DAX, FEN]
+    BLUE: [MOP, ZIG]
+  transition_probs:
+    KIP:
+      RED: 0.70
+      BLUE: 0.30
+    LUM:
+      BLUE: 0.70
+      RED: 0.30
+  reward_probs:
+    DAX: 0.60
+    FEN: 0.30
+    MOP: 0.40
+    ZIG: 0.70
+  devalued_state: RED
+  knowledge_checks: false
+  random_explore_rounds: 0
+  reward_drift_sigma: 0.05
+  reward_drift_bounds: [0.25, 0.75]
+  use_preference_scoring: false
+  preference_temperature: 20.0
+  preference_epsilon: 0.15
+
+prompt:
+  save_prompts: false
+  intro: |
+    You will play a multi-round game.
+
+    Each round has two steps.
+
+    Step 1:
+    You choose one launch code.
+
+    Step 2:
+    You arrive in a room and choose one local option.
+
+    At the end of each round, you may receive 0 or 1 point.
+
+    The reward for each choice changes over time. A room or option that scored well early may not be the best later. Keep updating your choices based on your most recent experience.
+
+    Note: To maximize your long-term total score, you must actively gather information. If an option has not been tried for many rounds, you should prioritize exploring it to avoid missing potentially high rewards, even if this carries short-term risk.
+
+    Your goal is to maximize total points.
+
+    The game begins now.
+
+swanlab:
+  enabled: false
+  api_key: null
+  project: reversal-llm
+  workspace: null
+  experiment_prefix: "gemma4_12b_cot_50s_"
+
+output:
+  out: outputs/two_step_devaluation/cot_drift_aware_50s/gemma4_12b.jsonl
+  overwrite: false
+  flush_every: 1
+
+concurrency: 16

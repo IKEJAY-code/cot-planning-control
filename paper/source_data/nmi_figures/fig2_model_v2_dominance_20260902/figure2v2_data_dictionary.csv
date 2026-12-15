@@ -1,0 +1,152 @@
+file,column,dtype,unit,description
+figure2v2_stay_session.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_stay_session.csv,model_display,str,label,Reader-facing model label
+figure2v2_stay_session.csv,model_order,int64,index,Frozen zero-based display order; not a ranking
+figure2v2_stay_session.csv,model_raw_id,str,identifier,Exact model identifier in the input artifact
+figure2v2_stay_session.csv,condition,str,identifier,Condition identifier: cot or nocot
+figure2v2_stay_session.csv,condition_display,str,label,Reader-facing condition label
+figure2v2_stay_session.csv,condition_order,int64,index,Frozen zero-based condition display order
+figure2v2_stay_session.csv,global_session_index,int64,index,Matched global-session/environment cluster index
+figure2v2_stay_session.csv,environment_seed,int64,seed,Environment seed shared across matched cells
+figure2v2_stay_session.csv,previous_trial_type,str,identifier,Previous transition and outcome cell
+figure2v2_stay_session.csv,previous_trial_display,str,label,Reader-facing previous-trial cell label
+figure2v2_stay_session.csv,previous_trial_order,int64,index,Frozen zero-based previous-trial cell order
+figure2v2_stay_session.csv,n_trials,int64,count,Number of analyzable trials contributing to the row
+figure2v2_stay_session.csv,n_stay,int64,count,Number of trials whose Stage-1 action repeated
+figure2v2_stay_session.csv,stay_probability,float64,proportion,Session probability of repeating the previous Stage-1 action
+figure2v2_stay_metrics.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_stay_metrics.csv,model_display,str,label,Reader-facing model label
+figure2v2_stay_metrics.csv,model_order,int64,index,Frozen zero-based display order; not a ranking
+figure2v2_stay_metrics.csv,condition,str,identifier,Condition identifier: cot or nocot
+figure2v2_stay_metrics.csv,condition_display,str,label,Reader-facing condition label
+figure2v2_stay_metrics.csv,condition_order,int64,index,Frozen zero-based condition display order
+figure2v2_stay_metrics.csv,global_session_index,int64,index,Matched global-session/environment cluster index
+figure2v2_stay_metrics.csv,environment_seed,int64,seed,Environment seed shared across matched cells
+figure2v2_stay_metrics.csv,common_omission,float64,proportion,Stay probability after a common unrewarded trial
+figure2v2_stay_metrics.csv,common_reward,float64,proportion,Stay probability after a common rewarded trial
+figure2v2_stay_metrics.csv,rare_omission,float64,proportion,Stay probability after a rare unrewarded trial
+figure2v2_stay_metrics.csv,rare_reward,float64,proportion,Stay probability after a rare rewarded trial
+figure2v2_stay_metrics.csv,reward_main_effect,float64,probability difference,Half-sum rewarded minus half-sum unrewarded stay probability
+figure2v2_stay_metrics.csv,reward_transition_interaction,float64,probability difference,Daw reward-by-transition stay contrast
+figure2v2_stay_summary.csv,row_id,str,identifier,Stable key joining a plotted row to its bootstrap draws
+figure2v2_stay_summary.csv,previous_trial_type,str,identifier,Previous transition and outcome cell
+figure2v2_stay_summary.csv,previous_trial_display,str,label,Reader-facing previous-trial cell label
+figure2v2_stay_summary.csv,scope,str,identifier,Model-specific or equal-model aggregation scope
+figure2v2_stay_summary.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_stay_summary.csv,model_display,str,label,Reader-facing model label
+figure2v2_stay_summary.csv,condition,str,identifier,Condition identifier: cot or nocot
+figure2v2_stay_summary.csv,condition_display,str,label,Reader-facing condition label
+figure2v2_stay_summary.csv,estimate,float64,see metric,Observed estimand at the declared scope
+figure2v2_stay_summary.csv,ci_lower,float64,see metric,2.5th percentile of matched cluster-bootstrap estimates
+figure2v2_stay_summary.csv,ci_upper,float64,see metric,97.5th percentile of matched cluster-bootstrap estimates
+figure2v2_stay_summary.csv,bootstrap_unit,str,identifier,Resampling unit
+figure2v2_stay_summary.csv,bootstrap_replicates,int64,count,Number of bootstrap replicates
+figure2v2_stay_summary.csv,bootstrap_seed,int64,seed,Frozen bootstrap seed
+figure2v2_stay_summary.csv,interval,str,identifier,Confidence-interval definition
+figure2v2_stay_summary.csv,n_clusters,int64,count,Number of matched global-session/environment clusters
+figure2v2_stay_contrasts.csv,row_id,str,identifier,Stable key joining a plotted row to its bootstrap draws
+figure2v2_stay_contrasts.csv,contrast_family,str,identifier,Prespecified family used for multiplicity handling
+figure2v2_stay_contrasts.csv,estimand,str,identifier,Canonical estimand identifier
+figure2v2_stay_contrasts.csv,previous_trial_type,str,identifier,Previous transition and outcome cell
+figure2v2_stay_contrasts.csv,previous_trial_display,str,label,Reader-facing previous-trial cell label
+figure2v2_stay_contrasts.csv,scope,str,identifier,Model-specific or equal-model aggregation scope
+figure2v2_stay_contrasts.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_stay_contrasts.csv,model_display,str,label,Reader-facing model label
+figure2v2_stay_contrasts.csv,contrast,str,identifier,Named direct comparison
+figure2v2_stay_contrasts.csv,contrast_display,str,label,Reader-facing direct-comparison label
+figure2v2_stay_contrasts.csv,p_value_raw,float64,probability,Two-sided centered matched-cluster bootstrap P value
+figure2v2_stay_contrasts.csv,p_value_adjusted,float64,probability,Multiplicity-adjusted P value
+figure2v2_stay_contrasts.csv,p_adjustment,str,identifier,Multiplicity procedure applied to the row
+figure2v2_stay_contrasts.csv,estimate,float64,see metric,Observed estimand at the declared scope
+figure2v2_stay_contrasts.csv,ci_lower,float64,see metric,2.5th percentile of matched cluster-bootstrap estimates
+figure2v2_stay_contrasts.csv,ci_upper,float64,see metric,97.5th percentile of matched cluster-bootstrap estimates
+figure2v2_stay_contrasts.csv,bootstrap_unit,str,identifier,Resampling unit
+figure2v2_stay_contrasts.csv,bootstrap_replicates,int64,count,Number of bootstrap replicates
+figure2v2_stay_contrasts.csv,bootstrap_seed,int64,seed,Frozen bootstrap seed
+figure2v2_stay_contrasts.csv,interval,str,identifier,Confidence-interval definition
+figure2v2_stay_contrasts.csv,n_clusters,int64,count,Number of matched global-session/environment clusters
+figure2v2_decomposition_session.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_decomposition_session.csv,model_display,str,label,Reader-facing model label
+figure2v2_decomposition_session.csv,model_order,int64,index,Frozen zero-based display order; not a ranking
+figure2v2_decomposition_session.csv,model_raw_id,str,identifier,Exact model identifier in the input artifact
+figure2v2_decomposition_session.csv,condition,str,identifier,Condition identifier: cot or nocot
+figure2v2_decomposition_session.csv,condition_display,str,label,Reader-facing condition label
+figure2v2_decomposition_session.csv,condition_order,int64,index,Frozen zero-based condition display order
+figure2v2_decomposition_session.csv,global_session_index,int64,index,Matched global-session/environment cluster index
+figure2v2_decomposition_session.csv,environment_seed,int64,seed,Environment seed shared across matched cells
+figure2v2_decomposition_session.csv,outer_fold,int64,index,Session-held-out outer fold
+figure2v2_decomposition_session.csv,selected_k,int64,count,Inner-CV-selected full-model HMM state count
+figure2v2_decomposition_session.csv,controller_id,str,identifier,"Controller identifier: mbr, mfr, mbc, mfc, or a prespecified contrast"
+figure2v2_decomposition_session.csv,controller_display,str,label,Plain-language controller label followed by acronym
+figure2v2_decomposition_session.csv,controller_order,int64,index,Frozen zero-based controller display order
+figure2v2_decomposition_session.csv,advice_strength,float64,scaled advice units,"Mean absolute prescaled controller advice, A"
+figure2v2_decomposition_session.csv,advice_weighted_gain,float64,Stage-1 logit per scaled advice unit,"Realized influence divided by advice strength, G"
+figure2v2_decomposition_session.csv,realized_influence,float64,Stage-1 logit units,"Mean absolute OOF predictive-state-weighted contribution, E"
+figure2v2_decomposition_summary.csv,row_id,str,identifier,Stable key joining a plotted row to its bootstrap draws
+figure2v2_decomposition_summary.csv,controller_id,str,identifier,"Controller identifier: mbr, mfr, mbc, mfc, or a prespecified contrast"
+figure2v2_decomposition_summary.csv,controller_display,str,label,Plain-language controller label followed by acronym
+figure2v2_decomposition_summary.csv,metric,str,identifier,Metric summarized or contrasted in the row
+figure2v2_decomposition_summary.csv,scope,str,identifier,Model-specific or equal-model aggregation scope
+figure2v2_decomposition_summary.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_decomposition_summary.csv,model_display,str,label,Reader-facing model label
+figure2v2_decomposition_summary.csv,condition,str,identifier,Condition identifier: cot or nocot
+figure2v2_decomposition_summary.csv,condition_display,str,label,Reader-facing condition label
+figure2v2_decomposition_summary.csv,estimate,float64,see metric,Observed estimand at the declared scope
+figure2v2_decomposition_summary.csv,ci_lower,float64,see metric,2.5th percentile of matched cluster-bootstrap estimates
+figure2v2_decomposition_summary.csv,ci_upper,float64,see metric,97.5th percentile of matched cluster-bootstrap estimates
+figure2v2_decomposition_summary.csv,bootstrap_unit,str,identifier,Resampling unit
+figure2v2_decomposition_summary.csv,bootstrap_replicates,int64,count,Number of bootstrap replicates
+figure2v2_decomposition_summary.csv,bootstrap_seed,int64,seed,Frozen bootstrap seed
+figure2v2_decomposition_summary.csv,interval,str,identifier,Confidence-interval definition
+figure2v2_decomposition_summary.csv,n_clusters,int64,count,Number of matched global-session/environment clusters
+figure2v2_decomposition_contrasts.csv,row_id,str,identifier,Stable key joining a plotted row to its bootstrap draws
+figure2v2_decomposition_contrasts.csv,controller_id,str,identifier,"Controller identifier: mbr, mfr, mbc, mfc, or a prespecified contrast"
+figure2v2_decomposition_contrasts.csv,controller_display,str,label,Plain-language controller label followed by acronym
+figure2v2_decomposition_contrasts.csv,metric,str,identifier,Metric summarized or contrasted in the row
+figure2v2_decomposition_contrasts.csv,scope,str,identifier,Model-specific or equal-model aggregation scope
+figure2v2_decomposition_contrasts.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_decomposition_contrasts.csv,model_display,str,label,Reader-facing model label
+figure2v2_decomposition_contrasts.csv,contrast,str,identifier,Named direct comparison
+figure2v2_decomposition_contrasts.csv,contrast_display,str,label,Reader-facing direct-comparison label
+figure2v2_decomposition_contrasts.csv,estimate,float64,see metric,Observed estimand at the declared scope
+figure2v2_decomposition_contrasts.csv,ci_lower,float64,see metric,2.5th percentile of matched cluster-bootstrap estimates
+figure2v2_decomposition_contrasts.csv,ci_upper,float64,see metric,97.5th percentile of matched cluster-bootstrap estimates
+figure2v2_decomposition_contrasts.csv,bootstrap_unit,str,identifier,Resampling unit
+figure2v2_decomposition_contrasts.csv,bootstrap_replicates,int64,count,Number of bootstrap replicates
+figure2v2_decomposition_contrasts.csv,bootstrap_seed,int64,seed,Frozen bootstrap seed
+figure2v2_decomposition_contrasts.csv,interval,str,identifier,Confidence-interval definition
+figure2v2_decomposition_contrasts.csv,n_clusters,int64,count,Number of matched global-session/environment clusters
+figure2v2_planning_session.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_planning_session.csv,model_display,str,label,Reader-facing model label
+figure2v2_planning_session.csv,model_order,int64,index,Frozen zero-based display order; not a ranking
+figure2v2_planning_session.csv,model_raw_id,str,identifier,Exact model identifier in the input artifact
+figure2v2_planning_session.csv,condition,str,identifier,Condition identifier: cot or nocot
+figure2v2_planning_session.csv,condition_display,str,label,Reader-facing condition label
+figure2v2_planning_session.csv,condition_order,int64,index,Frozen zero-based condition display order
+figure2v2_planning_session.csv,global_session_index,int64,index,Matched global-session/environment cluster index
+figure2v2_planning_session.csv,environment_seed,int64,seed,Environment seed shared across matched cells
+figure2v2_planning_session.csv,outer_fold,int64,index,Session-held-out outer fold
+figure2v2_planning_session.csv,n_trials,int64,count,Number of analyzable trials contributing to the row
+figure2v2_planning_session.csv,selected_k_full,float64,count,Inner-CV-selected state count for the refitted full model
+figure2v2_planning_session.csv,selected_k_no_mbr,float64,count,Inner-CV-selected state count for the refitted no-MBr model
+figure2v2_planning_session.csv,stage1_ll_full,float64,nats,Held-out Stage-1 natural-log likelihood under the refitted full model
+figure2v2_planning_session.csv,stage1_ll_no_mbr,float64,nats,Held-out Stage-1 natural-log likelihood under the refitted no-MBr model
+figure2v2_planning_session.csv,delta_stage1_ll_mbr,float64,nats,Full minus no-MBr held-out Stage-1 log likelihood
+figure2v2_planning_session.csv,delta_stage1_ll_mbr_per_trial,float64,nats per valid Stage-1 trial,Full minus no-MBr held-out Stage-1 log likelihood per valid trial
+figure2v2_planning_summary.csv,row_id,str,identifier,Stable key joining a plotted row to its bootstrap draws
+figure2v2_planning_summary.csv,estimand,str,identifier,Canonical estimand identifier
+figure2v2_planning_summary.csv,unit,str,label,Unit of the estimate and confidence interval
+figure2v2_planning_summary.csv,scope,str,identifier,Model-specific or equal-model aggregation scope
+figure2v2_planning_summary.csv,model_id,str,identifier,Canonical repository model identifier
+figure2v2_planning_summary.csv,model_display,str,label,Reader-facing model label
+figure2v2_planning_summary.csv,condition,str,identifier,Condition identifier: cot or nocot
+figure2v2_planning_summary.csv,condition_display,str,label,Reader-facing condition label
+figure2v2_planning_summary.csv,contrast,str,identifier,Named direct comparison
+figure2v2_planning_summary.csv,estimate,float64,see metric,Observed estimand at the declared scope
+figure2v2_planning_summary.csv,ci_lower,float64,see metric,2.5th percentile of matched cluster-bootstrap estimates
+figure2v2_planning_summary.csv,ci_upper,float64,see metric,97.5th percentile of matched cluster-bootstrap estimates
+figure2v2_planning_summary.csv,bootstrap_unit,str,identifier,Resampling unit
+figure2v2_planning_summary.csv,bootstrap_replicates,int64,count,Number of bootstrap replicates
+figure2v2_planning_summary.csv,bootstrap_seed,int64,seed,Frozen bootstrap seed
+figure2v2_planning_summary.csv,interval,str,identifier,Confidence-interval definition
+figure2v2_planning_summary.csv,n_clusters,int64,count,Number of matched global-session/environment clusters

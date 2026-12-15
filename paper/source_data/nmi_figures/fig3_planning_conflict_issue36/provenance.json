@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "issue": 36,
+  "status": "frozen",
+  "rendering_source_gate": "pass",
+  "analysis_artifact": "external://llm-two-step-policy-dynamics/model-v2-planning-conflict-analyses/20260908_36_planning-conflict_699ff51",
+  "analysis_checksums_sha256": "46c940cf797911d92342284ab7ad6b6e37bc41018fd40b03aaa001113d3c85ad",
+  "validation_artifact": "external://llm-two-step-policy-dynamics/model-v2-planning-conflict-validations/20260908_36_planning-conflict_9e16666",
+  "validation_json_sha256": "099318cea98c08bd6e4e52c021625d1c44783cb617f924740c471a2296041725",
+  "model_refitting_performed": false,
+  "primary_condition": "cot",
+  "no_cot_role": "secondary",
+  "files": {
+    "data_dictionary.json": "a51688c695f218214b4f26d66932dc8182957338f56d0fa214c3828d9aff33d8",
+    "panel_a_conflict_prevalence.csv": "a0e1e1cac76ccfec345a483b0a78f76df75b813b64640620ac702cecd4a2a251",
+    "panel_b_probability_pull.csv": "be81924b67e3539b70cebfdc84b3e29ad95718531b194d304c89a735f44c5f86",
+    "panel_c_observed_choice.csv": "36b45f67318e6069b31f3dc175091d4ced9d1f8fadb4cc28816131a8b923d5e2",
+    "panel_d_predicted_decisions.csv": "cada788877555034aff478c12cb3ce30a3720fe5a83628eb1bf3a187766a5a89",
+    "sample_counts.csv": "6af49d0358a6736372719b94f207bd4be6c507d6dd93018b4f1f5f0dc90471ce",
+    "secondary_condition_results.csv": "3cd685c7ab8fab3decea72f17306640e385dd587463898ff0dccdd7fc361178b"
+  }
+}

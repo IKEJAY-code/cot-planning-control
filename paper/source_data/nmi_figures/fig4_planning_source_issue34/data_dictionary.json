@@ -1,0 +1,28 @@
+{
+  "figure": 4,
+  "issue": 34,
+  "figure_level_claim": "Planning is not a discrete dominant policy mode; its limited predictive value is concentrated on a minority of trials inside modes led by other controllers.",
+  "topology": "nested-CV selected K, separately selected within each outer training fold",
+  "panel_a": {
+    "unit": "fit-local HMM state",
+    "x": "MBr training functional mean absolute Stage-1 logit contribution",
+    "y": "maximum corresponding contribution among MFr, MBc and MFc",
+    "scope": "CoT only; all four models and five outer fits",
+    "inference": "descriptive state geometry; points are not independent replicates"
+  },
+  "panel_b": {
+    "unit": "held-out trial, aggregated equally across model families",
+    "estimand": "fraction of total absolute MBr logit contribution occurring while each other controller leads",
+    "uncertainty": "matched global-session/environment-seed cluster bootstrap"
+  },
+  "panel_c": {
+    "unit": "held-out trial, aggregated equally across model families",
+    "frequency": "fraction of CoT trials on which MBr ranks first, second, third or fourth by absolute logit contribution",
+    "predictive_value": "rank-specific contribution to full-minus-no-MBr held-out Stage-1 log likelihood per all trials",
+    "uncertainty": "matched global-session/environment-seed cluster bootstrap"
+  },
+  "exclusions": {
+    "selected_k_trials_before": 100000,
+    "selected_k_trials_after": 100000
+  }
+}

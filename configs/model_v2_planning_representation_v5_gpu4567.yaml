@@ -1,0 +1,16 @@
+analysis_config: model_v2_planning_representation_v5_frozen.yaml
+behavioral_run_root: ${ARTIFACT_ROOT}/model-v2-runs/20260831_6_model-v2_01e2c45
+legacy_activation_run_root: ${ARTIFACT_ROOT}/model-v2-activation-runs/20260902_17_activation_58c0cd2
+output_root: ${ARTIFACT_ROOT}/model-v2-planning-representation-runs
+run_id: auto
+models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+single_checkpoint_cells:
+  - [nocot, assistant]
+  - [cot, assistant]
+  - [cot, think_end]
+run_paired_reasoning: true
+negative_controls: [none, circular_shift_residual]
+device: cuda
+physical_gpu_ids: [4, 5, 6, 7]
+workers: 1
+resume: true

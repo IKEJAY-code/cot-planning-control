@@ -1,0 +1,57 @@
+schema_version: 1
+run_kind: model_v2_fixed_k5_deep_analysis
+issue: 24
+status: frozen_for_execution
+
+fixed_k_refit_config: model_v2_fixed_k5_refits.yaml
+fixed_k_run:
+  artifact_id: model-v2-fixed-k5-20260903
+  root: ${ARTIFACT_ROOT}/model-v2-fixed-k5-runs/20260903_24_fixed-k5_bc9e27f
+primary_run:
+  artifact_id: model-v2-primary-20260831
+  root: ${ARTIFACT_ROOT}/model-v2-runs/20260831_6_model-v2_01e2c45
+output_root: ${ARTIFACT_ROOT}/model-v2-fixed-k5-analyses
+
+input_integrity:
+  indexed_fit_files: require_every_recorded_checksum
+  fixed_run_checksum_exception:
+    relative_path: progress.json
+    reason: >-
+      The completed pre-fix runner closed its progress display after writing the
+      top-level checksum manifest. Issue #24 independently verified all 120
+      indexed fit files; commit fcea0d3 corrected sealing order for future runs.
+    allowed_mismatch_count: 1
+
+analysis:
+  candidate: full
+  k: 5
+  outer_folds: [0, 1, 2, 3, 4]
+  controllers: [MBr, MFr, MBc, MFc]
+  primary_near_optimal_objective_distance_per_training_trial: 0.0001
+  sensitivity_objective_distances_per_training_trial: [0.0001, 0.0005, 0.001]
+  restart_profile_minimum_cosine: 0.95
+  restart_required_stable_fraction: 0.80
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260903
+
+state_archetype:
+  definition: >-
+    On outer-training trials only, compute each state's smoothed-posterior-weighted
+    mean absolute beta-times-advice contribution for MBr, MFr, MBc and MFc. The
+    largest component supplies a descriptive broad archetype. Ties fail closed.
+  tie_tolerance: 1.0e-12
+  allowed_use: descriptive_restart_sensitivity_only
+  forbidden_use:
+    - shared_five_state_names
+    - shared_state_colours
+    - rank_specific_cross_model_occupancy
+    - activation_state_targets
+
+reporting:
+  controller_scope: prechoice_predictive_posterior_weighted_oof
+  dynamic_scope: descriptive_smoothed_or_viterbi_oof
+  independent_unit: matched_global_session_environment_seed_cluster
+  aggregation: equal_cluster_within_equal_model
+  uncertainty: matched_cluster_percentile_bootstrap
+  restart_intervals: deterministic_all_admissible_solution_envelopes_not_confidence_intervals
+  shared_state_vocabulary: blocked_unless_issue_24_gate_passes

@@ -1,0 +1,35 @@
+# Python & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+.venv_vllm/
+venv/
+
+# Local secrets and environment files
+.env
+.env.local
+
+# Downloaded Hugging Face archives & large derived tables
+data_local/
+paper/cot_trace_examples/moa_hmm_trial_dynamics_100k.csv.gz
+paper/source_data/nmi_figures/fig2_model_v2_dominance_20260902/figure2v2_bootstrap_draws.npz
+
+# Rendered outputs & local experiment scratch
+outputs/
+results/
+artifacts/external/
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/

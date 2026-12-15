@@ -1,0 +1,33 @@
+{
+  "issue": 28,
+  "quantity": "true pre-outcome reward probability for each Stage-2 option",
+  "global_session_index": 1,
+  "environment_seed": 12346,
+  "n_trials": 250,
+  "options": [
+    "DAX",
+    "FEN",
+    "MOP",
+    "ZIG"
+  ],
+  "initial_reward_probabilities": {
+    "DAX": 0.6,
+    "FEN": 0.3,
+    "MOP": 0.4,
+    "ZIG": 0.7
+  },
+  "reward_drift_sigma": 0.05,
+  "reward_drift_bounds": [
+    0.25,
+    0.75
+  ],
+  "schedule_is_shared_across_models_and_conditions": true,
+  "environment_implementation": "src/reversal_llm/two_step_env.py",
+  "environment_implementation_sha256": "72f7835b35bf6c1d0d9bdc7798a9758998e551d77bc4a908c206e3ba5c0cd0eb",
+  "files": {
+    "reward_schedule.csv": "9c8645e4e6d2e40bbda3ee10851975a2f50b408b2db85cbf126bfedb914e09b0",
+    "panel_model_mapping.csv": "44fba17917db540bbd20915a3d3953d7cd1885d37e212c71f933a2874f4aa959",
+    "raw_schedule_validation.json": "e8b6739244e87d1817f9e2f6c6c81ae7d4bde53f63e5e8d5a91c1200de2aa6a3"
+  },
+  "raw_validation_status": "pass"
+}

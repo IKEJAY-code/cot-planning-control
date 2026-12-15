@@ -1,0 +1,133 @@
+artifact_id: baseline-v1
+status: frozen
+kind: shared_model_revision_inputs
+description: >-
+  Exact four-model, two-condition behavioural observations, hidden activations
+  and MoA trial tables retained from the paper baseline for unchanged reuse by
+  model-v2 analyses.
+scope:
+  models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+  conditions: [cot, nocot]
+  sessions_per_cell: 50
+  trials_per_session: 250
+  cells: artifacts/manifests/baseline-v1-cells.csv
+producer:
+  source_workspace: reversal-llm-qwen3
+  git_commit: unavailable
+  command: unavailable
+  provenance_note: >-
+    The retained source workspace was not a Git checkout, so an original
+    producer commit and exact launch command cannot be recovered. The migrated
+    semantic configurations below, trial-level cell counts and content
+    checksums are the available provenance boundary.
+tracked_configs:
+  - model_key: qwen3_14b
+    condition: cot
+    path: configs/two_step_devaluation_qwen3_14b_cot_drift_aware_50s.yaml
+    sha256: 344ea176b813e671a23cfbe4997a68549a627785424a61c0d06cf2eab6b30a2e
+  - model_key: qwen3_14b
+    condition: nocot
+    path: configs/two_step_devaluation_qwen3_14b_nocot_drift_aware_50s.yaml
+    sha256: 9f22900896e403596614499853802a9436fa3be10e6861fe9765302e402ca160
+  - model_key: gemma4_12b
+    condition: cot
+    path: configs/two_step_devaluation_gemma4_12b_cot_50s.yaml
+    sha256: b208d5a7d903697cc31e116910f037cf35e294490479259c64f066c01500673d
+  - model_key: gemma4_12b
+    condition: nocot
+    path: configs/two_step_devaluation_gemma4_12b_nocot_50s.yaml
+    sha256: abcca8830862a57db6a1f982631e6c3a3fb311ebfc295a6e82253bfec082f78b
+  - model_key: glm47_flash
+    condition: cot
+    path: configs/two_step_devaluation_glm47_flash_cot_50s.yaml
+    sha256: 8efd3a97e0d22383993dfc727265b2f6ef0123507887355c8694742e3f5c93f6
+  - model_key: glm47_flash
+    condition: nocot
+    path: configs/two_step_devaluation_glm47_flash_nocot_50s.yaml
+    sha256: 49806334e261a8d697899013eef2b9c9329b5c2b01144b8963fdf1b078b84f89
+  - model_key: qwen35_35b_a3b
+    condition: cot
+    path: configs/two_step_devaluation_qwen35_35b_cot_50s.yaml
+    sha256: 31748760aefc0d54c6a6e4c827e94e1e54fb586b4017c8c27a1b366622770d68
+  - model_key: qwen35_35b_a3b
+    condition: nocot
+    path: configs/two_step_devaluation_qwen35_35b_nocot_50s.yaml
+    sha256: 031b43d273533bacefc279038d0497715b15b60e1396fbbd21ba0bdb88685eb3
+collections:
+  - relative_name: behavior
+    role: raw_behavior_jsonl
+    file_count: 8
+    size_bytes: 14014436232
+    checksum_manifest: behavior.sha256
+    checksum_manifest_sha256: 4ecde5cc48410441e38dea36504a44952368056ad6c036cdc962078c44ffcb4d
+  - relative_name: model_inputs/moa_adapter
+    role: exact_moa_trial_tables
+    file_count: 20
+    size_bytes: 21454416
+    checksum_manifest: model_inputs__moa_adapter.sha256
+    checksum_manifest_sha256: 2d1ea01b4e0473007c54367eb17b5eae83a2cb8648197629f64a88ad166cc0ba
+  - relative_name: activations/qwen3_14b_cot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 30726174975
+    checksum_manifest: activations__qwen3_14b_cot.sha256
+    checksum_manifest_sha256: 03f15a96cf0f1a16041846ceed2deaac9aa3f9d269148dbc2167bbab5c864e22
+  - relative_name: activations/qwen3_14b_nocot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 20484203273
+    checksum_manifest: activations__qwen3_14b_nocot.sha256
+    checksum_manifest_sha256: f65d49bc23ebc59f437ba6573a745f2ed231b3a788b5bc07162f44ab39df1919
+  - relative_name: activations/gemma4_12b_cot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 27653844778
+    checksum_manifest: activations__gemma4_12b_cot.sha256
+    checksum_manifest_sha256: af767e514b6ec289ba4011442aadeea63a14dedcc0338c8c5a794328a8c6909d
+  - relative_name: activations/gemma4_12b_nocot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 18435863638
+    checksum_manifest: activations__gemma4_12b_nocot.sha256
+    checksum_manifest_sha256: 0e126c6ab79da4ddb7f2e6e1278dd2569bdd664e658d80bc5d614c1fba0a553b
+  - relative_name: activations/glm47_flash_cot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 14444457993
+    checksum_manifest: activations__glm47_flash_cot.sha256
+    checksum_manifest_sha256: 3ab2862268f999793212ed9b4c5b28017ff60e35744f00e796ccbd3c9c568240
+  - relative_name: activations/glm47_flash_nocot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 9629673823
+    checksum_manifest: activations__glm47_flash_nocot.sha256
+    checksum_manifest_sha256: fb3757cf6f0e4296e33b0af6d5a5f8189918ffb0890bab41ef7f5f50f2a27e6a
+  - relative_name: activations/qwen35_35b_a3b_cot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 12294241003
+    checksum_manifest: activations__qwen35_35b_a3b_cot.sha256
+    checksum_manifest_sha256: 05be12d89ee192bd946e33db54e11be426119efe832472820a65a01f9aa403c9
+  - relative_name: activations/qwen35_35b_a3b_nocot
+    role: hidden_activations
+    file_count: 102
+    size_bytes: 8196213816
+    checksum_manifest: activations__qwen35_35b_a3b_nocot.sha256
+    checksum_manifest_sha256: c666b8b34165939ac30cbec54967cbcc99a25ca1e218bdbade4be85a6fff5e89
+storage:
+  uri: external://llm-two-step-policy-dynamics/baseline-v1
+  local_catalog_policy: symlink_to_retained_legacy_workspace
+  tracked_in_git: false
+validation:
+  completed_at: 2026-08-30T20:48:08+08:00
+  structural_checks: >-
+    All eight cells contain 50 session activation NPZ files, 50 matching row
+    tables, an index and an extraction manifest; all eight behavioural JSONL
+    files and MoA trial tables are present.
+  content_checks: >-
+    SHA-256 was computed for every file. The collection-level values above are
+    hashes of sorted per-file checksum manifests stored with the external
+    catalog.
+  limitation: >-
+    Frozen means these exact inputs must not change during model-v2 work; it
+    does not repair the unavailable original producer commit or command.

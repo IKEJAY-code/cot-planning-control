@@ -1,0 +1,52 @@
+artifact_id: model-v2-planning-conflict-20260908
+status: validated
+kind: model_v2_oof_planning_conflict_analysis
+description: >-
+  Selected-K OOF analysis of whether the fitted MBr component shifts or
+  overturns decisions when its recommendation opposes the combined non-MBr
+  policy. No model is refitted.
+scope:
+  models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+  conditions: [cot, nocot]
+  sessions_per_cell: 50
+  trials_per_session: 250
+  selected_k_trial_rows: 100000
+  conflict_trial_rows: 41154
+  session_rows: 400
+  model_refits: 0
+  exclusions: 0
+producer:
+  issue: 36
+  git_commit: 699ff5135908e49d1c29e548101a28f42adf3a16
+  command: >-
+    ARTIFACT_ROOT=/registered/external/artifact/root
+    uv run model-v2 planning-conflict configs/model_v2_planning_conflict.yaml
+inputs:
+  - uri: external://llm-two-step-policy-dynamics/model-v2-planning-source-analyses/20260907_33_planning-source_b3c27bc
+    artifact_id: model-v2-planning-source-20260907
+outputs:
+  - uri: external://llm-two-step-policy-dynamics/model-v2-planning-conflict-analyses/20260908_36_planning-conflict_699ff51
+    file_count: 9
+    size_bytes: 4420699
+    checksum_manifest: checksums.sha256
+    checksum_manifest_sha256: 46c940cf797911d92342284ab7ad6b6e37bc41018fd40b03aaa001113d3c85ad
+  - uri: external://llm-two-step-policy-dynamics/model-v2-planning-conflict-validations/20260908_36_planning-conflict_9e16666
+    file_count: 3
+    size_bytes: 1248
+    checksum_manifest: checksums.sha256
+    validator_git_commit: 9e16666aec54cbe2a8976be6456aa894a01c08b2
+  - uri: repo://paper/source_data/nmi_figures/fig3_planning_conflict_issue36
+    manifest: provenance.json
+validation:
+  result: pass
+  maximum_error: 2.1316282072803006e-14
+  tolerance: 1.0e-10
+  independent_unit: matched_global_session_environment_seed_cluster
+  checks: >-
+    Independent reconstruction of planning-aligned action probabilities,
+    mutually exclusive decision categories, session reductions, point
+    estimates and all 10000 matched-cluster bootstrap intervals.
+scientific_boundary: >-
+  The full/no-MBr contrast compares independently selected and refitted OOF
+  architectures. It is a predictive attribution, not a fixed-parameter or
+  causal intervention on the language model.

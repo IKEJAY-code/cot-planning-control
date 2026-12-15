@@ -1,0 +1,40 @@
+schema_version: 1
+contract: model_v2_fixed_k3_state_anatomy
+issue: 35
+status: frozen
+
+scientific_role: parsimonious_descriptive_hmm_anatomy
+fixed_k: 3
+primary_planning_estimand_changed: false
+model_equations_changed: false
+dependent_variable_changed: false
+dataset_changed: false
+exclusion_rule_changed: false
+
+selection_rationale:
+  - K3 retains approximately 89 percent of the equal-cell mean K1-to-K5 held-out Stage-1 improvement.
+  - K5 remains the lower-regret high-resolution robustness topology.
+  - K3 is evaluated for state stability and interpretability, not declared the true generative state count.
+  - No additional fixed K may be opened without a separate issue.
+
+reporting_contract:
+  state_labels_are_fit_local_until_validated: true
+  do_not_assume_cross_model_identity: true
+  report_continuous_profile_and_path_stability: true
+  hard_cosine_gate_is_not_the_sole_scientific_decision: true
+  external_text_or_activation_validation_required_for_semantic_promotion: true
+  keep_selected_k_for_primary_planning_prediction: true
+  keep_fixed_k5_as_robustness: true
+
+comparison:
+  primary_run: external://llm-two-step-policy-dynamics/model-v2-runs/20260831_6_model-v2_01e2c45
+  fixed_k5_run: external://llm-two-step-policy-dynamics/model-v2-fixed-k5-runs/20260903_24_fixed-k5_bc9e27f
+  fixed_k5_analysis: external://llm-two-step-policy-dynamics/model-v2-fixed-k5-analyses/20260903_24_k5-deep_eadbce8
+
+acceptance:
+  required_fits: 40
+  required_models: 4
+  required_conditions: [cot, nocot]
+  required_outer_folds: 5
+  starts_per_fit: 50
+  allow_posthoc_exclusions: false

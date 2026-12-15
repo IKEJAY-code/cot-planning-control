@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "issue": 34,
+  "status": "frozen",
+  "rendering_source_gate": "pass",
+  "upstream_issue": 33,
+  "upstream_source": "paper/source_data/analyses/issue33_planning_source",
+  "upstream_manifest_sha256": "a85fc0782eeef6624ab770fada97211e1454633dbb55489dfa7224df4f6a7172",
+  "upstream_external_artifact": "external://llm-two-step-policy-dynamics/model-v2-planning-source-analyses/20260907_33_planning-source_b3c27bc",
+  "model_refitting_performed": false,
+  "cross_model_state_identity_used": false,
+  "files": {
+    "data_dictionary.json": "3f604a2909710b21271d94634f659487744695412b0061782355b9c1db9d044f",
+    "panel_a_cot_local_states.csv": "1022dcac3a76add8327583e1030c916ddf4d8e0c53cdfa6c05c828a4d59bfb25",
+    "panel_b_mbr_host_fraction.csv": "db4eb75ea0f89cb5c109d5e7b60f8e5baa82db3fb63dbd1c9b4dc3e10a1bcfc4",
+    "panel_c_mbr_rank_attribution.csv": "ba002790416ae611fdab0c4c782f949fb711b0a0a826a35ec2c2a9011241154b"
+  }
+}

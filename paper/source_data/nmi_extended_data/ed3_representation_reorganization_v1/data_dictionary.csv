@@ -1,0 +1,3 @@
+field,unit,definition
+estimate,ratio,"Held-out target variance explained by activation beyond technical/temporal covariates, minus the same score after a within-session non-zero circular shift"
+cot_after_minus_cot_before,ratio,Difference in corrected absolute incremental R2 between separately cross-validated post- and pre-reasoning activation probes on matched CoT sessions

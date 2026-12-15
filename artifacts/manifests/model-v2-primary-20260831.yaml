@@ -1,0 +1,65 @@
+artifact_id: model-v2-primary-20260831
+status: completed
+kind: model_v2_nested_cv_behavioral_fit
+description: >-
+  Complete four-model by two-condition model-v2 primary run with nested
+  session-held-out K selection, independently refitted full and no-MBr
+  candidates, OOF activation targets, and matched-cluster bootstrap summaries.
+scope:
+  models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+  conditions: [cot, nocot]
+  sessions_per_cell: 50
+  trials_per_session: 250
+  cells: artifacts/manifests/model-v2-primary-20260831-cells.csv
+  optimizer_restarts_per_cell: 5300
+  optimizer_restarts_total: 42400
+  invalid_restarts: 0
+  retries: 0
+  timeouts: 0
+producer:
+  issue: 6
+  git_commit: 01e2c4567fb5c8c8f70b4a90d82c6040b06f4985
+  command: >-
+    export ARTIFACT_ROOT=/registered/external/artifact/root &&
+    uv run model-v2 run ${ARTIFACT_ROOT}/model_v2_primary_workers8.yaml
+  created_at_utc: 2026-08-31T06:29:55.482216+00:00
+  completed_at_utc: 2026-09-01T12:52:23.495647+00:00
+inputs:
+  - uri: external://llm-two-step-policy-dynamics/baseline-v1
+    artifact_id: baseline-v1
+  - uri: repo://configs/model_v2_frozen.yaml
+    sha256: ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905
+  - uri: external://llm-two-step-policy-dynamics/model_v2_primary_workers8.yaml
+    sha256: 2c8dc7222131587cd5b9be3d5a964705c926f4641bbbdc2409b11574fbdf7cac
+outputs:
+  - uri: external://llm-two-step-policy-dynamics/model-v2-runs/20260831_6_model-v2_01e2c45
+    file_count: 8236
+    size_bytes: 199866905
+    checksum_manifest: checksums.sha256
+    checksum_manifest_sha256: 1fa80189ba4d18d701edc06e74e0dd215c45380159371da797d8c6bda2e9cabf
+  - relative_name: run_manifest.json
+    sha256: 2dbbcdb9bebb8eb304d3716ebbc815c2cdf59909b16b862f905049a9e5d7e029
+  - relative_name: run_summary.json
+    sha256: 379d371383dce4940e97ddd734a918c1c2640d6a98da6baaf8b6f38dcd525756
+  - relative_name: primary_aggregate_summary.json
+    sha256: 932a4f4c48c75c0bb9739c8937adbf3b7854287adbb6a9d343617af29ad8ff23
+  - relative_name: primary_matched_cluster_bootstrap.csv
+    sha256: bdd6c15e88d521bd7a949573822681bc5335d735525b64c5e921f47abd9da809
+  - relative_name: all_cells_session_delta_cvll_mbr.csv
+    sha256: b4473aad2db5c6fe71a6c96a4672952443c8b02fb9ef0f0939cfb4544ba60d8a
+  - relative_name: all_cells_session_controller_magnitude.csv
+    sha256: f33cf240db1367f2207e19c934d21ddb0e33917011d9c10499c3f374a07ce92e
+validation:
+  integrity_command: sha256sum -c checksums.sha256
+  integrity_result: pass
+  structural_result: >-
+    All eight cells completed 5300 restarts, wrote success markers, covered all
+    50 OOF sessions, and reported zero invalid trials, restarts, retries,
+    timeouts, and exclusions.
+  scientific_status: needs-validation
+  pending: >-
+    Issue #6 recovery, restart/state gate, legacy-baseline comparison,
+    fixed-parameter and trial-alignment sensitivity, and posterior-predictive
+    acceptance checks remain open. The run manifest's paper_eligible flag
+    records use of the primary execution profile; it does not promote this
+    artifact beyond the repository lifecycle status completed.

@@ -1,0 +1,11 @@
+topology,model,estimate,model_key,estimand,ci_low,ci_high,contrast,bootstrap_replicates,bootstrap_seed,bootstrap_unit,interval_type
+fixed_k5,hosted_vllm/gemma-4-12b-it,0.12432,gemma4_12b,mbr_top_two_trial_fraction,,,,,,,
+fixed_k5,hosted_vllm/glm-4.7-flash,0.1572,glm47_flash,mbr_top_two_trial_fraction,,,,,,,
+fixed_k5,hosted_vllm/qwen3-14b,0.10304,qwen3_14b,mbr_top_two_trial_fraction,,,,,,,
+fixed_k5,hosted_vllm/qwen3.5-35b-a3b,0.71184,qwen35_35b_a3b,mbr_top_two_trial_fraction,,,,,,,
+selected_k,hosted_vllm/gemma-4-12b-it,0.12992,gemma4_12b,mbr_top_two_trial_fraction,,,,,,,
+selected_k,hosted_vllm/glm-4.7-flash,0.13968,glm47_flash,mbr_top_two_trial_fraction,,,,,,,
+selected_k,hosted_vllm/qwen3-14b,0.10352,qwen3_14b,mbr_top_two_trial_fraction,,,,,,,
+selected_k,hosted_vllm/qwen3.5-35b-a3b,0.70736,qwen35_35b_a3b,mbr_top_two_trial_fraction,,,,,,,
+selected_k,equal_model_mean,0.27012,equal_model_mean,mbr_top_two_trial_fraction,0.2630195,0.27748,selected_k,10000,20260911,matched_global_session_environment_seed_cluster,percentile_95_conditional_on_fitted_oof_predictions
+fixed_k5,equal_model_mean,0.2741,equal_model_mean,mbr_top_two_trial_fraction,0.2671595,0.2814005,fixed_k5,10000,20260911,matched_global_session_environment_seed_cluster,percentile_95_conditional_on_fitted_oof_predictions

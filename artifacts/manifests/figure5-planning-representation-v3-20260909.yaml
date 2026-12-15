@@ -1,0 +1,77 @@
+artifact_id: figure5-planning-representation-v3-20260909
+status: frozen
+paper_facing: true
+kind: nmi_main_figure_5_planning_representation
+description: >-
+  Reader-facing Figure 5 candidate linking layer-resolved planning-value
+  decodability, direct reasoning increments beyond explicit task history and
+  independently refitted held-out behavioural planning gain. Panel B uses
+  nested bars for alternative baselines and Panel C includes a four-region
+  reading key.
+scope:
+  issue: 32
+  figure: 5
+  models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+  panels: [layer_anatomy, reasoning_increment, representation_deployment]
+producer:
+  git_commit: f693d0da93e088a045b879a80cea9a679d118a9b
+  command: >-
+    uv run python scripts/figures/render_figure5_planning_representation_v2.py
+    --source-dir paper/source_data/nmi_figures/fig5_v5 --output-dir
+    ${ARTIFACT_ROOT}/figure-renders/
+    20260909_32_figure5-planning-representation-v2r3_f693d0d --stem
+    figure5_planning_representation_v2r3
+inputs:
+  - artifact_id: model-v2-planning-representation-v5-20260909
+    uri: external://llm-two-step-policy-dynamics/model-v2-planning-representation-runs/20260907_32_planning-representation-v5_6083832
+  - uri: repo://paper/source_data/nmi_figures/fig5_v5
+    validation_sha256: c9b76edf37da0322a3401feef6315b68d4347de9af460da6e295baf6b776a0b0
+outputs:
+  uri: external://llm-two-step-policy-dynamics/figure-renders/20260909_32_figure5-planning-representation-v2r3_f693d0d
+  files:
+    figure5_planning_representation_v2r3.pdf:
+      size_bytes: 50725
+      sha256: efc1c2bda99a2aa420d0bd4f373972fc870ee23f1bfdda757f66409e5ed299ad
+    figure5_planning_representation_v2r3.svg:
+      size_bytes: 56595
+      sha256: 130b377513df61de97b55141f944576c8e45f6a9b983d53c204ffe265314336f
+    figure5_planning_representation_v2r3.png:
+      size_bytes: 570535
+      sha256: cc86812324386cde1a399741ecbcbad6f38b44d6a312fe7d4c8762852674e623
+    alignment.json:
+      size_bytes: 655
+      sha256: b0cd19108ce012603833c26fb6570f24be06b99735f65c839e5663d56f165b06
+    collision.json:
+      size_bytes: 76
+      sha256: 4a9321d6cc7d450747630c997bf945538419ee1b8c40af0759e200fe07300ec1
+    render_metadata.json:
+      size_bytes: 1788
+      sha256: f2ba22622b85372ed7a485b45f18afcf39e6c8899262300885dd5cd99689530e
+production:
+  width_mm: 180
+  height_mm: 116
+  font_family: sans-serif
+  minimum_font_pt: 5.0
+  png_dpi: 600
+  vector_outputs: [pdf, svg]
+validation:
+  source_data_checksums_verified: true
+  panel_a_equal_width_alignment: pass
+  panel_a_equal_height_alignment: pass
+  reliable_text_collision_gate: pass
+  manual_visual_inspection: pass
+  exact_pdf_page_size: 510.236_x_328.819_points
+  visual_note: >-
+    Inspected the full-resolution PNG after the final render. The nested bars,
+    their offset confidence intervals, the four-region reading key, panel
+    titles, colour bar and model labels are legible with no observed overlap or
+    clipping.
+supersedes:
+  - artifact_id: figure5-planning-representation-v2-20260909
+    reason: >-
+      Replaces side-by-side alternative-baseline bars with nested bars and adds
+      an explicit Panel C reading key; numerical source data are unchanged.
+lifecycle_note: >-
+  Numerical source data are validated. The author approved this v2r3 layout on
+  2026-09-09 as the paper-facing Figure 5 render. Any later numerical or visual
+  revision must use a new versioned artifact and must not overwrite this one.

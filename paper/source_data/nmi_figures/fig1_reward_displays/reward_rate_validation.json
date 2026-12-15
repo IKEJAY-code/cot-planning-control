@@ -1,0 +1,85 @@
+{
+  "status": "pass",
+  "dependent_variable": "binary reward, converted from adapter -1/+1 coding to 0/1",
+  "aggregation": "mean across 50 sessions within model, condition and trial",
+  "display_smoothing": "centered 11-trial moving mean; edge windows truncate",
+  "n_source_rows": 2000,
+  "expected_source_rows": 2000,
+  "cells": [
+    {
+      "model_key": "qwen3_14b",
+      "condition": "nocot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6409,
+      "overall_reward_probability": 0.51272
+    },
+    {
+      "model_key": "qwen3_14b",
+      "condition": "cot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6665,
+      "overall_reward_probability": 0.5332
+    },
+    {
+      "model_key": "gemma4_12b",
+      "condition": "nocot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6626,
+      "overall_reward_probability": 0.53008
+    },
+    {
+      "model_key": "gemma4_12b",
+      "condition": "cot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6731,
+      "overall_reward_probability": 0.53848
+    },
+    {
+      "model_key": "glm47_flash",
+      "condition": "nocot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6373,
+      "overall_reward_probability": 0.50984
+    },
+    {
+      "model_key": "glm47_flash",
+      "condition": "cot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6566,
+      "overall_reward_probability": 0.52528
+    },
+    {
+      "model_key": "qwen35_35b_a3b",
+      "condition": "nocot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6473,
+      "overall_reward_probability": 0.51784
+    },
+    {
+      "model_key": "qwen35_35b_a3b",
+      "condition": "cot",
+      "n_sessions": 50,
+      "n_trials": 12500,
+      "n_reward": 6733,
+      "overall_reward_probability": 0.53864
+    }
+  ],
+  "input_sha256": {
+    "qwen3_14b_nocot": "347c5806f7305d32fb88407fc5b4e4a33cda31632f5c3e3a4384e48380ee41c1",
+    "qwen3_14b_cot": "4230da509033898f94f15fbe93676f0a2c54f1c5f7d71e3d755fc074f0fdb903",
+    "gemma4_12b_nocot": "d41127953e97c93ced075001cdc75ff18151c57e7c98fa5ee795c3a70dd0ce3f",
+    "gemma4_12b_cot": "6ec7c037e6ffe125e67e6d4b53d917158c91c829d14c0e26b92ed542712eeeb7",
+    "glm47_flash_nocot": "ba7e8af8723b9835064199b954c0d1f3f7dad0ccbce83cd7ed7bb7601594a1b7",
+    "glm47_flash_cot": "4674dc940631a1033dd5d0fff71d2d2a608397558437d4a3c8b6f7032440f085",
+    "qwen35_35b_a3b_nocot": "01925bca311dfa44e90a506daca88db2e0b7d3e3d2e700b09762f071e8e5ee50",
+    "qwen35_35b_a3b_cot": "1f9d4d7cabc29af6951be0ddcedbc2bd3fa77d94802061773b976ab856f35cf9"
+  },
+  "output_sha256": "e17af7536d991150dda5aadc7e85c1873d6b63a52e5a87248acf433a1f5a8951"
+}

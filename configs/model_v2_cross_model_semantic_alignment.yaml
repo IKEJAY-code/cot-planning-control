@@ -1,0 +1,75 @@
+schema_version: 1
+contract: model_v2_cross_model_semantic_alignment
+status: frozen_for_validation
+issue: 24
+parent_issue: 6
+base_model_config: configs/model_v2_frozen.yaml
+scope: fixed_k5_full_model_secondary_hmm_anatomy_only
+
+required_design:
+  models:
+    - hosted_vllm/qwen3-14b
+    - hosted_vllm/gemma-4-12b-it
+    - hosted_vllm/glm-4.7-flash
+    - hosted_vllm/qwen3.5-35b-a3b
+  model_status: equal_no_reference_model
+  conditions: [cot, nocot]
+  outer_folds: [0, 1, 2, 3, 4]
+  candidate: full
+  k: 5
+
+profile:
+  fields: [beta_mbr, beta_mfr, beta_mbc, beta_mfc]
+  units: stage1_logit_coefficients_after_fixed_advice_scaling
+  normalization: l2_each_state_profile
+  source: outer_training_fit_only
+  state_rank: independently_assigned_frozen_canonical_rank
+
+prerequisites:
+  require_every_cell_state_gate: true
+  require_every_within_model_condition_alignment_gate: true
+  require_complete_model_condition_outer_fold_design: true
+  require_fixed_k_in_every_fit: 5
+
+cross_model_comparison:
+  pairing: all_six_unordered_model_pairs
+  strata: compare_separately_within_condition_and_matched_outer_fold
+  state_matching: same_canonical_rank_without_cross_model_rematching
+  profile_averaging_before_comparison: forbidden
+  reference_model: none
+  similarity: cosine
+  minimum_cosine: 0.95
+  expected_comparisons_per_state: 60
+  expected_total_comparisons: 300
+
+decision_rule:
+  shared_semantic_rank_pass: >-
+    All prerequisites pass and the minimum of the 60 same-rank pairwise
+    cosines across six model pairs, two conditions, and five matched outer
+    folds is at least 0.95.
+  shared_five_state_vocabulary_pass: all_five_semantic_ranks_pass
+  weighting: none_each_pairwise_comparison_must_pass
+  inference: deterministic_reporting_gate_not_a_hypothesis_test
+
+allowed_after_rank_pass:
+  - shared_cross_model_semantic_name_for_that_rank
+  - shared_cross_model_colour_for_that_rank
+  - state_rank_specific_cross_model_occupancy_dwell_and_trajectory_comparison
+
+blocked_after_rank_failure:
+  - shared_cross_model_semantic_name_for_that_rank
+  - shared_cross_model_colour_for_that_rank
+  - state_rank_specific_cross_model_aggregation_for_that_rank
+
+fallback_after_rank_failure: >-
+  A state remains eligible for model-local display when its cell and
+  within-model condition gates pass. Use model-local labels and visually
+  distinct model-local colour systems. Cross-model claims may describe only
+  state-free estimands or structural facts that do not identify equal ranks as
+  the same regime.
+
+reporting:
+  save_every_pairwise_cosine: true
+  save_minimum_cosine_and_pass_fail_per_rank: true
+  normalized_profile_semantics: relative_controller_composition_not_absolute_magnitude
+  absolute_controller_magnitude_reported_separately: true

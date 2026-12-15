@@ -1,0 +1,6 @@
+field,unit,definition
+none,alignment,Activation and controller target are matched to the same held-out trial
+circular_shift_residual,alignment,The same activation sequence is shifted by a non-zero offset within session before decoding
+estimate,ratio,Held-out target variance decoded by activation beyond the history-rich task baseline
+correct_minus_circular_shift,ratio,Correctly aligned decoding score minus the within-session circular-shift score
+direct_reasoning,ratio,Additional held-out planning-value variance decoded after reasoning beyond the selected pre-reasoning activation and history-rich task baseline

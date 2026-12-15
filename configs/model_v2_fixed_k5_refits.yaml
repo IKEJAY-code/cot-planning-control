@@ -1,0 +1,49 @@
+schema_version: 1
+run_kind: model_v2_fixed_k_outer_refits
+issue: 24
+artifact_id: baseline-v1
+frozen_config: model_v2_frozen.yaml
+semantic_contract: model_v2_cross_model_semantic_alignment.yaml
+
+output_root: ${ARTIFACT_ROOT}/model-v2-fixed-k5-runs
+reuse:
+  artifact_id: model-v2-primary-20260831
+  root: ${ARTIFACT_ROOT}/model-v2-runs/20260831_6_model-v2_01e2c45
+
+execution:
+  resume: true
+  workers: 8
+
+fit:
+  candidate: full
+  k: 5
+  outer_folds: [0, 1, 2, 3, 4]
+  starts: 50
+  seed_purpose: outer_refit_start
+  optimizer_settings: inherit_model_v2_frozen
+
+cells:
+  - model: hosted_vllm/qwen3-14b
+    condition: cot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/cot/qwen3_14b.jsonl
+  - model: hosted_vllm/qwen3-14b
+    condition: nocot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/nocot/qwen3_14b.jsonl
+  - model: hosted_vllm/gemma-4-12b-it
+    condition: cot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/cot/gemma4_12b.jsonl
+  - model: hosted_vllm/gemma-4-12b-it
+    condition: nocot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/nocot/gemma4_12b.jsonl
+  - model: hosted_vllm/glm-4.7-flash
+    condition: cot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/cot/glm47_flash.jsonl
+  - model: hosted_vllm/glm-4.7-flash
+    condition: nocot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/nocot/glm47_flash.jsonl
+  - model: hosted_vllm/qwen3.5-35b-a3b
+    condition: cot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/cot/qwen35_35b_a3b.jsonl
+  - model: hosted_vllm/qwen3.5-35b-a3b
+    condition: nocot
+    input_jsonl: ${ARTIFACT_ROOT}/baseline-v1/behavior/nocot/qwen35_35b_a3b.jsonl

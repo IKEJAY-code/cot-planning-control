@@ -1,0 +1,53 @@
+artifact_id: figure4-planning-source-v3-20260910
+status: completed
+paper_facing: true
+kind: model_v2_main_figure_4_reader_cues
+description: >-
+  Main Figure 4 v3 preserves the frozen Issue #34 values while replacing
+  ambiguous panel wording and displaying the 27% trial / 82% predictive-gain
+  concentration directly in panel c.
+scope:
+  issue: 45
+  upstream_issue: 34
+  figure: 4
+  version: 3
+  width_mm: 180
+  height_mm: 78
+  dpi: 600
+producer:
+  git_commit: 4476c83a8682d207eb84392c69d6dc621eaee5c0
+  created_at_utc: 2026-09-10T04:35:50Z
+  command: >-
+    uv run python scripts/figures/fig4_planning_source_v3.py --output-dir
+    /registered/external/artifact/root/figure-renders/20260910_45_figure4-planning-source-v3_4476c83
+inputs:
+  - uri: repo://paper/source_data/nmi_figures/fig4_planning_source_issue34
+    provenance_sha256: 001dc8ffbd1cb370f4844e1783536f4a4dea72d0c8898ee9232f12799cc9534e
+  - artifact_id: model-v2-planning-source-20260907
+    uri: external://llm-two-step-policy-dynamics/model-v2-planning-source-analyses/20260907_33_planning-source_b3c27bc
+output:
+  uri: external://llm-two-step-policy-dynamics/figure-renders/20260910_45_figure4-planning-source-v3_4476c83
+  file_count: 5
+  size_bytes: 673969
+  files:
+    figure4_planning_source_v3.pdf: cd85a24c8e56eb343d665b0c2e4b6cb08afa039cfc54df0cbe9d7a2b18796b22
+    figure4_planning_source_v3.png: ae65571bd9bc36bf73e865aebb6e8a969f70ad70ac316b08db5015306c0d109a
+    figure4_planning_source_v3.svg: 6d94aac174786519fc090c463922ddf1177bd7115749d82a45cd05edc8180a0b
+    collision_report.json: 0801e98600763bc3914ed9d75cc00158222b4d092650eab9e2462a594de4b15a
+    render_manifest.json: 07d169409abe82654705746ae946477a1d9d8d2858cb0176d0409bfb1f4107d6
+validation:
+  source_package_audit: pass
+  changed_annotation: reader_language_and_rank_concentration_cues_only
+  top_two_trial_fraction: 0.27012
+  top_two_predictive_gain_fraction: 0.8190057237830537
+  common_title_top_y_figure_fraction: 0.855
+  horizontal_title_overlap: false
+  minimum_title_to_axis_clearance_px: 8.102362204724415
+  collision_gate: pass
+  visual_review: pass
+  vector_outputs: [pdf, svg]
+provenance:
+  supersedes_for_manuscript_layout: figure4-planning-source-v2-20260909
+  retained_prior_artifacts:
+    - figure4-planning-source-v1-20260907
+    - figure4-planning-source-v2-20260909

@@ -1,0 +1,40 @@
+artifact_id: figure3-planning-conflict-v3-20260909
+status: frozen
+paper_facing: true
+kind: nmi_main_figure_3_planning_conflict
+description: >-
+  Author-approved Figure 3 render showing how transition-based planning shifts
+  predictions on trials where it conflicts with the other fitted strategies.
+scope:
+  issue: 36
+  figure: 3
+producer:
+  git_commit: 079694729fb896795c689afce24c301dee6d44b6
+  renderer: repo://scripts/figures/fig3_planning_conflict_v3.py
+inputs:
+  - artifact_id: model-v2-planning-conflict-20260908
+    uri: external://llm-two-step-policy-dynamics/model-v2-planning-conflict-analyses/20260908_36_planning-conflict_699ff51
+  - uri: repo://paper/source_data/nmi_figures/fig3_planning_conflict_issue36
+    validation_artifact: external://llm-two-step-policy-dynamics/model-v2-planning-conflict-validations/20260908_36_planning-conflict_9e16666
+outputs:
+  uri: external://llm-two-step-policy-dynamics/figure-renders/20260909_36_figure3-planning-conflict-v3_0796947
+  files:
+    figure3_planning_conflict_v3.pdf:
+      sha256: 238624fa6801878cfea9e8832f43b7b6169ce408e4c06554ea3362341ada6bf3
+    figure3_planning_conflict_v3.svg:
+      sha256: 5693e6068715a655518721780a62c1a537d143e6e2561192efc6c35bd43e6339
+    figure3_planning_conflict_v3.png:
+      sha256: fa51ddbe23e7da1b427c813be97859706fb114d96065ac9e9c5b2c4bc19547d5
+production:
+  width_mm: 180
+  height_mm: 88
+  png_dpi: 600
+  vector_outputs: [pdf, svg]
+validation:
+  source_data_status: frozen
+  independent_numerical_validation: pass
+  reliable_text_collision_gate: pass
+  manual_visual_inspection: pass
+lifecycle_note: >-
+  The author approved this v3 layout on 2026-09-09. Future numerical or visual
+  revisions require a new versioned artifact and must not overwrite this one.

@@ -1,0 +1,9 @@
+model_key,model,condition,n_sessions,n_trials,n_reward,n_omission,n_common,n_rare
+qwen3_14b,Qwen3-14B,nocot,50,12500,6409,6091,8781,3719
+qwen3_14b,Qwen3-14B,cot,50,12500,6665,5835,8781,3719
+gemma4_12b,Gemma4-12B,nocot,50,12500,6626,5874,8781,3719
+gemma4_12b,Gemma4-12B,cot,50,12500,6731,5769,8781,3719
+glm47_flash,GLM-4.7-Flash,nocot,50,12500,6373,6127,8781,3719
+glm47_flash,GLM-4.7-Flash,cot,50,12500,6566,5934,8781,3719
+qwen35_35b_a3b,Qwen3.5-35B-A3B,nocot,50,12500,6473,6027,8781,3719
+qwen35_35b_a3b,Qwen3.5-35B-A3B,cot,50,12500,6733,5767,8781,3719

@@ -1,0 +1,49 @@
+schema_version: 1
+run_kind: model_v2_fixed_k3_venditto_state_analysis
+issue: 35
+status: frozen_for_execution
+
+fixed_k_refit_config: model_v2_fixed_k3_refits.yaml
+fixed_k_run:
+  artifact_id: model-v2-fixed-k3-20260908
+  root: ${ARTIFACT_ROOT}/model-v2-fixed-k3-runs/20260908_35_fixed-k3_302ef96
+primary_run:
+  artifact_id: model-v2-primary-20260831
+  root: ${ARTIFACT_ROOT}/model-v2-runs/20260831_6_model-v2_01e2c45
+output_root: ${ARTIFACT_ROOT}/model-v2-fixed-k3-venditto-analyses
+
+analysis:
+  candidate: full
+  k: 3
+  outer_folds: [0, 1, 2, 3, 4]
+  controllers: [MBr, MFr, MBc, MFc]
+  canonical_order:
+    state_1: highest_initial_state_probability
+    state_2: highest_beta_mbr_among_remaining_states
+    state_3: remaining_state
+    tie_tolerance: 1.0e-8
+  controller_profiles:
+    fitted_coefficients: true
+    training_posterior_weighted_absolute_beta_times_advice: true
+  temporal_state_summary:
+    posterior: oof_smoothed
+    viterbi: oof_descriptive
+    trial_bins:
+      early: [1, 83]
+      middle: [84, 167]
+      late: [168, 250]
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260909
+
+reporting:
+  ordering_scope: descriptive_venditto_style_not_frozen_predictive_state_rank
+  ordering_guaranteed_properties:
+    - state_1_has_highest_initial_probability
+    - state_2_has_higher_beta_mbr_than_state_3
+  non_tautological_properties_must_be_reported_separately: true
+  folds_are_not_independent_replicates: true
+  cross_model_summary: equal_weight_per_model_after_fold_median
+  state_posterior_scope: descriptive_oof_session_segmentation_not_one_step_prediction
+  restart_stability_scope: optimization_diagnostic_not_state_existence_test
+  selected_k_remains_primary_for_planning_estimand: true
+  external_validation_status: pending_separate_issue_contract

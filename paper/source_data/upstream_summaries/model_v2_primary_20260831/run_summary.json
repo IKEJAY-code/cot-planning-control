@@ -1,0 +1,330 @@
+[
+  {
+    "condition": "cot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "a1693de7afa59a62574343ca9b5f7e5fbb6c22828b801cdb56eda16de14eea6d",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/gemma-4-12b-it",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 22.562078238999675,
+    "selected_k": {
+      "0": {
+        "full": 6,
+        "no_mbr": 6
+      },
+      "1": {
+        "full": 6,
+        "no_mbr": 6
+      },
+      "2": {
+        "full": 6,
+        "no_mbr": 6
+      },
+      "3": {
+        "full": 6,
+        "no_mbr": 6
+      },
+      "4": {
+        "full": 6,
+        "no_mbr": 6
+      }
+    },
+    "stage1_delta_cvll_mbr": 7.84085799526494,
+    "stage1_delta_cvll_mbr_per_trial": 0.0006272686396211953,
+    "timeout_count": 0
+  },
+  {
+    "condition": "nocot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "823f02fe3c31ff77451a532653629350e430b2b7b1c3d5d04f7ad60ac588bfef",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/gemma-4-12b-it",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 25.323988883999846,
+    "selected_k": {
+      "0": {
+        "full": 3,
+        "no_mbr": 2
+      },
+      "1": {
+        "full": 5,
+        "no_mbr": 6
+      },
+      "2": {
+        "full": 5,
+        "no_mbr": 5
+      },
+      "3": {
+        "full": 5,
+        "no_mbr": 6
+      },
+      "4": {
+        "full": 5,
+        "no_mbr": 5
+      }
+    },
+    "stage1_delta_cvll_mbr": -2.770241706110969,
+    "stage1_delta_cvll_mbr_per_trial": -0.00022161933648887753,
+    "timeout_count": 0
+  },
+  {
+    "condition": "cot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "298eac4b72a4a41f5064358a0338458717311a51ccaf532fe453261349a9520c",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/glm-4.7-flash",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 26.790263857001264,
+    "selected_k": {
+      "0": {
+        "full": 3,
+        "no_mbr": 3
+      },
+      "1": {
+        "full": 4,
+        "no_mbr": 4
+      },
+      "2": {
+        "full": 6,
+        "no_mbr": 6
+      },
+      "3": {
+        "full": 3,
+        "no_mbr": 3
+      },
+      "4": {
+        "full": 3,
+        "no_mbr": 3
+      }
+    },
+    "stage1_delta_cvll_mbr": 4.473996617670508,
+    "stage1_delta_cvll_mbr_per_trial": 0.00035791972941364065,
+    "timeout_count": 0
+  },
+  {
+    "condition": "nocot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "470804a2219430858cb8c47b176d8ffac9ab654d322a423dfdf8a583dc98a567",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/glm-4.7-flash",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 10633.188872128,
+    "selected_k": {
+      "0": {
+        "full": 3,
+        "no_mbr": 3
+      },
+      "1": {
+        "full": 3,
+        "no_mbr": 3
+      },
+      "2": {
+        "full": 4,
+        "no_mbr": 3
+      },
+      "3": {
+        "full": 3,
+        "no_mbr": 3
+      },
+      "4": {
+        "full": 4,
+        "no_mbr": 4
+      }
+    },
+    "stage1_delta_cvll_mbr": -1.1002231954012416,
+    "stage1_delta_cvll_mbr_per_trial": -8.801785563209933e-05,
+    "timeout_count": 0
+  },
+  {
+    "condition": "cot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "3664bfdd9ce47032e7886f216ebf8c12d699058278aaf12bd7c548453c3f8639",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/qwen3-14b",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 27.43203268199977,
+    "selected_k": {
+      "0": {
+        "full": 3,
+        "no_mbr": 4
+      },
+      "1": {
+        "full": 5,
+        "no_mbr": 4
+      },
+      "2": {
+        "full": 5,
+        "no_mbr": 6
+      },
+      "3": {
+        "full": 4,
+        "no_mbr": 6
+      },
+      "4": {
+        "full": 5,
+        "no_mbr": 5
+      }
+    },
+    "stage1_delta_cvll_mbr": 2.3977581088458493,
+    "stage1_delta_cvll_mbr_per_trial": 0.00019182064870766795,
+    "timeout_count": 0
+  },
+  {
+    "condition": "nocot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "fc9b916d265e2ae1b78cc1c65a4dd03b1d2ac8c33598429c702d2bd51f3477bf",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/qwen3-14b",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 27.041140688999803,
+    "selected_k": {
+      "0": {
+        "full": 4,
+        "no_mbr": 4
+      },
+      "1": {
+        "full": 4,
+        "no_mbr": 5
+      },
+      "2": {
+        "full": 4,
+        "no_mbr": 4
+      },
+      "3": {
+        "full": 5,
+        "no_mbr": 4
+      },
+      "4": {
+        "full": 6,
+        "no_mbr": 4
+      }
+    },
+    "stage1_delta_cvll_mbr": -13.3974573348502,
+    "stage1_delta_cvll_mbr_per_trial": -0.001071796586788016,
+    "timeout_count": 0
+  },
+  {
+    "condition": "cot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "b60f39d61968c72b6830023bb7ea7c4caec20a1d3c20e51a422bda2325cbf77e",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/qwen3.5-35b-a3b",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 15508.157725048999,
+    "selected_k": {
+      "0": {
+        "full": 6,
+        "no_mbr": 5
+      },
+      "1": {
+        "full": 5,
+        "no_mbr": 5
+      },
+      "2": {
+        "full": 5,
+        "no_mbr": 5
+      },
+      "3": {
+        "full": 5,
+        "no_mbr": 6
+      },
+      "4": {
+        "full": 5,
+        "no_mbr": 6
+      }
+    },
+    "stage1_delta_cvll_mbr": 105.144092094678,
+    "stage1_delta_cvll_mbr_per_trial": 0.00841152736757424,
+    "timeout_count": 0
+  },
+  {
+    "condition": "nocot",
+    "excluded_session_count": 0,
+    "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+    "input_sha256": "bc90fc9560c6a7efd57fe4fa5f41657ae185de5c63135400127c2dd3e6890792",
+    "invalid_restart_count": 0,
+    "invalid_trial_count": 0,
+    "model": "hosted_vllm/qwen3.5-35b-a3b",
+    "model_version": "model-v2",
+    "n_sessions": 50,
+    "n_trials": 12500,
+    "paper_eligible": true,
+    "restart_count": 5300,
+    "retry_count": 0,
+    "runtime_seconds": 4353.858676401,
+    "selected_k": {
+      "0": {
+        "full": 4,
+        "no_mbr": 5
+      },
+      "1": {
+        "full": 3,
+        "no_mbr": 4
+      },
+      "2": {
+        "full": 6,
+        "no_mbr": 5
+      },
+      "3": {
+        "full": 5,
+        "no_mbr": 5
+      },
+      "4": {
+        "full": 1,
+        "no_mbr": 6
+      }
+    },
+    "stage1_delta_cvll_mbr": -16.94441714800803,
+    "stage1_delta_cvll_mbr_per_trial": -0.0013555533718406423,
+    "timeout_count": 0
+  }
+]

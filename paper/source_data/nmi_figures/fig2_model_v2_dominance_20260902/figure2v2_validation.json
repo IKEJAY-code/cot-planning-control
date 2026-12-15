@@ -1,0 +1,26 @@
+{
+  "independent_auditor_imports_production_builder": false,
+  "issue": 23,
+  "max_abs_e_minus_a_times_g": 3.552713678800501e-15,
+  "maximum_absolute_errors": {
+    "bootstrap_weights": 0.0,
+    "decomposition_contrasts": 3.552713678800501e-15,
+    "decomposition_raw": 1.7763568394002505e-15,
+    "decomposition_summaries": 5.329070518200751e-15,
+    "stay_contrasts": 1.6653345369377348e-16,
+    "stay_raw": 1.1102230246251565e-16,
+    "stay_summaries": 7.771561172376096e-16
+  },
+  "planning_tables_byte_identical": true,
+  "row_counts": {
+    "data_dictionary": 151,
+    "decomposition_contrasts": 67,
+    "decomposition_session": 1600,
+    "decomposition_summary": 120,
+    "stay_contrasts": 30,
+    "stay_session": 1600,
+    "stay_summary": 40
+  },
+  "scientific_checksum_contract": true,
+  "status": "pass"
+}

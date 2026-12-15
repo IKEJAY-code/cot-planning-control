@@ -1,0 +1,46 @@
+{
+  "activation_bootstrap_seed": 20260901,
+  "activation_contrast": "real_minus_within_session_circular_shift_residual",
+  "behavior_bootstrap_seed": 20260831,
+  "bootstrap_replicates": 10000,
+  "checks": {
+    "all_activation_prediction_files_audited": true,
+    "five_outer_folds_per_layer_control_cell": true,
+    "four_model_behavior_join_one_to_one": true,
+    "independent_activation_audit_passed": true,
+    "no_fold_variance_used_as_ci": true,
+    "real_circular_layer_pairs_complete": true,
+    "target_sst_denominators_positive": true
+  },
+  "denominator": "sum_outer_test((target-outer_training_target_mean)^2)",
+  "figure": 5,
+  "independent_unit": "matched_global_session_environment_seed_cluster",
+  "input_sha256": {
+    "activation_independent_audit_validation.json": "70935e8bb06d1a20576d8f2e8355f12f6fcce04f89b14016faf3b0927b353261",
+    "activation_summary_validation.json": "e151306fd154ebfabb6f976fdb83857f31c40f6c26e3ec8346d7b01fb48e98eb",
+    "descriptive_layer_curves.csv": "7155e2f6d6c432574906f7df2822ca424df986a58490c85329e2f61a47dfdfdd",
+    "figure2_planning_summary.csv": "deb9f3ac3f55ff8ffaf7b610232b1d522e052b4fa9b85b9db36c956e9a14c940",
+    "paired_real_minus_circular_shift.csv": "390e912f8fd3f2e6473035edd4c6f356b115ae23329b37d5f7098517efda55a6",
+    "single_real_minus_circular_shift.csv": "9526c74045d0c864d22977c7a4c97276960826385d53b3a866e1ef1d359fde09"
+  },
+  "issue": 32,
+  "output_sha256": {
+    "data_dictionary.csv": "10005e7ae4c373f1b9128bb47796999045f16d57cf2e4810120df537530abcaf",
+    "extended_controller_decoding.csv": "9b89699a4fadf2a123900c7d496922d7883461ba04d9010132babdb0d4bc7579",
+    "panel_a_layer_profiles.csv": "9ed62889c5b35f887d50cc8a4bc3891b4a15f9f35301b93f288f3841732ba196",
+    "panel_b_reasoning_increment.csv": "46710227d06cb9a1d26b21280d0db6753117238eab29c5eb90c03cf3e37a9516",
+    "panel_c_representation_behavior.csv": "83c05e0efed7f2ca373845dc75c24f17ed72780a7946bc5ee1ac0beb5a4aec3a"
+  },
+  "paired_reasoning_estimand": "(SSE_best_pre-SSE_best_pre_plus_post)/SST_target",
+  "paper_facing": true,
+  "row_counts": {
+    "data_dictionary.csv": 8,
+    "extended_controller_decoding.csv": 60,
+    "panel_a_layer_profiles.csv": 525,
+    "panel_b_reasoning_increment.csv": 10,
+    "panel_c_representation_behavior.csv": 4
+  },
+  "schema_version": 1,
+  "single_estimand": "(SSE_baseline-SSE_activation)/SST_target",
+  "status": "pass"
+}

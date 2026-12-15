@@ -1,0 +1,70 @@
+artifact_id: figure2-source-data-dominance-20260902
+status: completed
+paper_facing: false
+kind: model_v2_main_figure_2_controller_dominance_source_data
+description: >-
+  Independently audited Figure 2 source package extending the four-controller
+  A/G/E tables with prespecified equal-model CoT MBr-minus-MFr and
+  MBr-minus-MFc fitted-influence comparisons.
+scope:
+  issue: 23
+  figure: 2
+  models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+  conditions: [nocot, cot]
+  controllers: [mbr, mfr, mbc, mfc]
+  dominance_comparators: [mfr, mfc]
+  matched_clusters: 50
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260831
+producer:
+  git_commit: 926504c8a03f7f6f9d5bd8e2ccd8554bf15ab8b3
+  created_at_utc: 2026-09-02T13:55:15Z
+  commands:
+    - >-
+      export ARTIFACT_ROOT=/registered/external/artifact/root && uv run python
+      scripts/figures/build_figure2_source_data_v2.py --config
+      configs/figure2_source_data_v2_dominance.yaml --artifact-root
+      ${ARTIFACT_ROOT} --output-dir
+      ${ARTIFACT_ROOT}/figure-source-data/20260902_23_figure2-source-data-dominance_926504c
+      --repo-root .
+    - >-
+      export ARTIFACT_ROOT=/registered/external/artifact/root && uv run python
+      scripts/figures/audit_figure2_source_data_v2.py --config
+      configs/figure2_source_data_v2_dominance.yaml --artifact-root
+      ${ARTIFACT_ROOT} --output-dir
+      ${ARTIFACT_ROOT}/figure-source-data/20260902_23_figure2-source-data-dominance_926504c
+inputs:
+  - artifact_id: baseline-v1
+    uri: external://llm-two-step-policy-dynamics/baseline-v1
+    behavior_checksum_manifest_sha256: 4ecde5cc48410441f5064358a0338458717311a51ccaf532fe453261349a9520c
+  - artifact_id: model-v2-primary-20260831
+    uri: external://llm-two-step-policy-dynamics/model-v2-runs/20260831_6_model-v2_01e2c45
+    checksum_manifest_sha256: 1fa80189ba4d18d701edc06e74e0dd215c45380159371da797d8c6bda2e9cabf
+  - uri: repo://configs/figure2_source_data_v2_dominance.yaml
+    sha256: 305bfaa885719673224e13205e9fd3151b7be9906ed33c4d5234b19087833f5b
+output:
+  uri: external://llm-two-step-policy-dynamics/figure-source-data/20260902_23_figure2-source-data-dominance_926504c
+  file_count: 16
+  size_bytes: 19646114
+  checksum_manifest: checksums.sha256
+  checksum_manifest_sha256: e3a3b08f662e0241a0adc68d91a986b5330802dff91e6e5511949b1401eb14fc
+validation:
+  computational_audit: pass
+  independent_auditor_imports_production_builder: false
+  decomposition_contrast_rows: 67
+  mbr_minus_mfr:
+    estimate: -1.480071
+    ci_95: [-1.526906, -1.436594]
+  mbr_minus_mfc:
+    estimate: -0.496380
+    ci_95: [-0.524100, -0.467491]
+  maximum_absolute_decomposition_contrast_error: 3.552713678800501e-15
+  e_equals_a_times_g_maximum_absolute_error: 3.552713678800501e-15
+  planning_tables_byte_identical: true
+  lifecycle_note: >-
+    Packaging and independent recomputation are complete. The candidate remains
+    non-paper-facing pending upstream model-v2 scientific promotion.
+provenance:
+  extends: figure2-source-data-four-controller-20260902
+  retained_prior_artifact: true
+

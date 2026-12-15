@@ -1,0 +1,178 @@
+{
+  "bootstrap_unit": "global_session_environment_seed_cluster",
+  "estimands": [
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.0007111997515147895,
+      "ci_upper": 0.0018936065967727264,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": 0.0006272686396211953,
+      "name": "delta_cvll_mbr__hosted_vllm/gemma-4-12b-it__cot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.00246716542161364,
+      "ci_upper": 0.0020324587244789256,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": -0.00022161933648887753,
+      "name": "delta_cvll_mbr__hosted_vllm/gemma-4-12b-it__nocot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.0018292039132723115,
+      "ci_upper": 0.0035574768484895685,
+      "estimand": "CoT minus no-CoT held-out Stage-1 Delta CVLL_MBr per trial",
+      "estimate": 0.000848887976110068,
+      "name": "delta_cvll_mbr_cot_minus_nocot__hosted_vllm/gemma-4-12b-it",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": 0.08696141429976373,
+      "ci_upper": 0.12169680168714522,
+      "estimand": "CoT minus no-CoT standardized effective MBr mean absolute logit",
+      "estimate": 0.10453387543698248,
+      "name": "effective_mbr_cot_minus_nocot__hosted_vllm/gemma-4-12b-it",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.0002167648505266432,
+      "ci_upper": 0.0009250674480240093,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": 0.00035791972941364065,
+      "name": "delta_cvll_mbr__hosted_vllm/glm-4.7-flash__cot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.0004492678542849557,
+      "ci_upper": 0.00026684936503159343,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": -8.80178556320993e-05,
+      "name": "delta_cvll_mbr__hosted_vllm/glm-4.7-flash__nocot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.00011051706881969956,
+      "ci_upper": 0.0009780552455466874,
+      "estimand": "CoT minus no-CoT held-out Stage-1 Delta CVLL_MBr per trial",
+      "estimate": 0.00044593758504572387,
+      "name": "delta_cvll_mbr_cot_minus_nocot__hosted_vllm/glm-4.7-flash",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": 0.07013113134217246,
+      "ci_upper": 0.08648645420197107,
+      "estimand": "CoT minus no-CoT standardized effective MBr mean absolute logit",
+      "estimate": 0.07815592458775172,
+      "name": "effective_mbr_cot_minus_nocot__hosted_vllm/glm-4.7-flash",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.0020947401821893082,
+      "ci_upper": 0.002671621807887837,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": 0.0001918206487076679,
+      "name": "delta_cvll_mbr__hosted_vllm/qwen3-14b__cot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.003108812107676778,
+      "ci_upper": 0.00014025894869868147,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": -0.001071796586788016,
+      "name": "delta_cvll_mbr__hosted_vllm/qwen3-14b__nocot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.0014119426162372511,
+      "ci_upper": 0.004438849586775561,
+      "estimand": "CoT minus no-CoT held-out Stage-1 Delta CVLL_MBr per trial",
+      "estimate": 0.0012636172354956801,
+      "name": "delta_cvll_mbr_cot_minus_nocot__hosted_vllm/qwen3-14b",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": 0.17825680142184683,
+      "ci_upper": 0.19755707602539674,
+      "estimand": "CoT minus no-CoT standardized effective MBr mean absolute logit",
+      "estimate": 0.18810602769660634,
+      "name": "effective_mbr_cot_minus_nocot__hosted_vllm/qwen3-14b",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": 0.005818993067097678,
+      "ci_upper": 0.01100394291298804,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": 0.00841152736757424,
+      "name": "delta_cvll_mbr__hosted_vllm/qwen3.5-35b-a3b__cot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": -0.0023396164454721827,
+      "ci_upper": -0.0004832662669501023,
+      "estimand": "held-out Stage-1 Delta CVLL_MBr per valid trial",
+      "estimate": -0.0013555533718406423,
+      "name": "delta_cvll_mbr__hosted_vllm/qwen3.5-35b-a3b__nocot",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": 0.006961366185362722,
+      "ci_upper": 0.012533550735103344,
+      "estimand": "CoT minus no-CoT held-out Stage-1 Delta CVLL_MBr per trial",
+      "estimate": 0.009767080739414844,
+      "name": "delta_cvll_mbr_cot_minus_nocot__hosted_vllm/qwen3.5-35b-a3b",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": 0.462033686931163,
+      "ci_upper": 0.49750328829043605,
+      "estimand": "CoT minus no-CoT standardized effective MBr mean absolute logit",
+      "estimate": 0.4797652171468773,
+      "name": "effective_mbr_cot_minus_nocot__hosted_vllm/qwen3.5-35b-a3b",
+      "replicates": 10000,
+      "seed": 20260831
+    },
+    {
+      "bootstrap_unit": "global_session_environment_seed_cluster",
+      "ci_lower": 0.002038037675907147,
+      "ci_upper": 0.00416669436674526,
+      "estimand": "Unweighted four-model mean CoT minus no-CoT Stage-1 Delta CVLL_MBr per trial",
+      "estimate": 0.003081380884016579,
+      "name": "delta_cvll_mbr_cot_minus_nocot__four_model_mean",
+      "replicates": 10000,
+      "seed": 20260831
+    }
+  ],
+  "model_version": "model-v2",
+  "replicates": 10000,
+  "seed": 20260831
+}

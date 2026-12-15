@@ -1,0 +1,47 @@
+{
+  "issue": 46,
+  "figure": "ExtendedDataFigure1",
+  "schema_version": 1,
+  "status": "frozen_source_data",
+  "upstream_artifact_id": "model-v2-primary-20260831",
+  "upstream_files": {
+    "paper/source_data/nmi_figures/fig3_model_v2_issue24/primary_inner_cv_k_curve.csv": {
+      "sha256": "799cbe6cee06e3c75f8036417c7d0a58b5be7cb113ec633dc425605c671ec778",
+      "rows": 480
+    },
+    "paper/source_data/nmi_figures/fig3_model_v2_issue24/primary_outer_selected_k.csv": {
+      "sha256": "aa553f1c8315004fe895271068715495d5b12e24900ed07026db0f671cc08d6a",
+      "rows": 80
+    }
+  },
+  "coverage": {
+    "models": 4,
+    "conditions": 2,
+    "candidates": 2,
+    "outer_folds": 5,
+    "inner_folds_per_score": [
+      4
+    ],
+    "k_values": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "outer_test_sessions_per_cell": 50,
+    "outer_test_trials_per_cell": 12500
+  },
+  "transformations": {
+    "panel_a": "full-model inner-CV Stage-1 LL/trial minus same-split K=1; mean/min/max across five outer-training splits",
+    "panel_b": "no aggregation; one selected K per model-condition-candidate-outer fold",
+    "panel_c": "full-model outer-test Stage-1 log likelihood; exp(sum LL / sum trials) for pooled OOF summary"
+  },
+  "checks": {
+    "row_counts": "pass",
+    "complete_factorial_coverage": "pass",
+    "finite_values": true,
+    "panel_c_probability_range": true
+  }
+}

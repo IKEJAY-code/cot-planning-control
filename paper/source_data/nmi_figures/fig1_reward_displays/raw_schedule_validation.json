@@ -1,0 +1,64 @@
+{
+  "status": "pass",
+  "tolerance": 1e-12,
+  "n_cells": 8,
+  "n_trials_per_cell": 250,
+  "cells": [
+    {
+      "model_key": "qwen3_14b",
+      "condition": "cot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    },
+    {
+      "model_key": "gemma4_12b",
+      "condition": "cot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    },
+    {
+      "model_key": "glm47_flash",
+      "condition": "cot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    },
+    {
+      "model_key": "qwen35_35b_a3b",
+      "condition": "cot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    },
+    {
+      "model_key": "qwen3_14b",
+      "condition": "nocot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    },
+    {
+      "model_key": "gemma4_12b",
+      "condition": "nocot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    },
+    {
+      "model_key": "glm47_flash",
+      "condition": "nocot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    },
+    {
+      "model_key": "qwen35_35b_a3b",
+      "condition": "nocot",
+      "n_stage2_trials": 250,
+      "environment_seed": 12346,
+      "max_absolute_probability_error": 0.0
+    }
+  ]
+}

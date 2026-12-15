@@ -1,0 +1,48 @@
+{
+  "issue": 46,
+  "figure": "ExtendedDataFigure2",
+  "schema_version": 1,
+  "status": "frozen_source_data",
+  "upstream_artifact_id": "model-v2-planning-source-20260907",
+  "upstream_files": {
+    "session_planning_source_attribution.csv": {
+      "sha256": "4e8fbecb7a367d62dfa34646676000884721e904938d13bcca9ed8d5f62fb8b6",
+      "rows": 800
+    },
+    "trial_planning_source_attribution.csv.gz": {
+      "sha256": "2bd1c7dc047e2d2f1f974030afba5271c094cb91c134480b7679c34270b6e01f",
+      "rows": 200000
+    },
+    "local_state_host_profiles.csv": {
+      "sha256": "033345a46379e68e4cae1efe78f5b93199f256e5a67f414ecf97c5f57ff91f3e",
+      "rows": 379
+    }
+  },
+  "coverage": {
+    "condition": "cot",
+    "topologies": [
+      "selected_k",
+      "fixed_k5"
+    ],
+    "models": 4,
+    "matched_clusters_per_model_topology": 50,
+    "trials_per_model_topology": 12500,
+    "selected_k_cot_modes": 97,
+    "fixed_k5_cot_modes": 100
+  },
+  "analysis": {
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed_panel_a": 20260910,
+    "bootstrap_seed_panel_b": 20260911,
+    "bootstrap_unit": "matched_global_session_environment_seed_cluster",
+    "aggregation": "mean within each model, followed by an equal-weight mean across the four model families",
+    "model_refitting_performed": false
+  },
+  "checks": {
+    "complete_matched_coverage": "pass",
+    "no_duplicate_trials_or_sessions": "pass",
+    "host_fractions_sum_to_one": true,
+    "no_planning_led_modes": true,
+    "finite_values": true
+  }
+}

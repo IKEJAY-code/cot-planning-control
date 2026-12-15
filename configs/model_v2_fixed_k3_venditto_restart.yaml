@@ -1,0 +1,33 @@
+schema_version: 1
+run_kind: model_v2_fixed_k3_venditto_restart_diagnostic
+issue: 35
+status: frozen_for_execution
+
+fixed_k_run:
+  artifact_id: model-v2-fixed-k3-20260908
+  root: ${ARTIFACT_ROOT}/model-v2-fixed-k3-runs/20260908_35_fixed-k3_302ef96
+primary_run:
+  artifact_id: model-v2-primary-20260831
+  root: ${ARTIFACT_ROOT}/model-v2-runs/20260831_6_model-v2_01e2c45
+output_root: ${ARTIFACT_ROOT}/model-v2-fixed-k3-venditto-restart-diagnostics
+
+analysis:
+  objective_distances_per_training_trial: [0.0001, 0.0005, 0.001]
+  canonical_order:
+    state_1: highest_initial_state_probability
+    state_2: highest_beta_mbr_among_remaining_states
+    state_3: remaining_state
+    tie_tolerance: 1.0e-8
+  properties:
+    - s2_beta_MBr_minus_s1
+    - s1_beta_MBc_minus_s2
+    - s1_beta_MBc_minus_s3
+    - s3_beta_MBc_minus_s2
+    - s3_beta_MFc_minus_s2
+    - s1_to_s2_minus_s1_to_s3
+
+reporting:
+  purpose: continuous_near_optimal_solution_robustness_not_claim_gate
+  folds_are_not_independent_replicates: true
+  aggregation: fraction_per_fit_then_median_within_model_then_equal_model
+  ordering_guaranteed_properties_are_excluded: true

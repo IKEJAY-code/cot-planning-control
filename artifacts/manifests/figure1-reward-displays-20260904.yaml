@@ -1,0 +1,47 @@
+artifact_id: figure1-reward-displays-v3-20260904
+status: completed
+kind: manuscript_figure_render
+description: >-
+  Compact Figure 1 empirical reward-rate four-grid and separate four-option
+  reward-drift inset, rendered as editable SVG with PDF and PNG companions.
+issue: 28
+producer:
+  git_commit: e0656da
+  command: >-
+    uv run python scripts/figures/render_fig1_reward_displays.py
+    --source-dir paper/source_data/nmi_figures/fig1_reward_displays
+    --output-dir ${ARTIFACT_ROOT}/figure-renders/20260904_28_fig1-reward-displays-v3_e0656da
+inputs:
+  - path: paper/source_data/nmi_figures/fig1_reward_displays/reward_rate_by_model_condition_trial.csv
+    sha256: e17af7536d991150dda5aadc7e85c1873d6b63a52e5a87248acf433a1f5a8951
+  - path: paper/source_data/nmi_figures/fig1_reward_displays/reward_schedule.csv
+    sha256: 9c8645e4e6d2e40bbda3ee10851975a2f50b408b2db85cbf126bfedb914e09b0
+  - path: paper/source_data/nmi_figures/fig1_reward_displays/reward_rate_validation.json
+    sha256: 033ec7abbf3a2c636254471b3521237d94d1fdc679339be41527231170f81161
+  - path: paper/source_data/nmi_figures/fig1_reward_displays/raw_schedule_validation.json
+    sha256: e8b6739244e87d1817f9e2f6c6c81ae7d4bde53f63e5e8d5a91c1200de2aa6a3
+outputs:
+  storage_uri: external://llm-two-step-policy-dynamics/figure-renders/20260904_28_fig1-reward-displays-v3_e0656da
+  checksum_manifest: checksums.sha256
+  checksum_manifest_sha256: 83d7e7747cbb78c4cd9e16140b639caf5179540ad865f7c2c1ca15600779164c
+  reward_rate_svg: fig1_reward_rate_four_models.svg
+  reward_rate_svg_sha256: efdb60baa198e7cbd6fab85bf30b2782721a9eb7c40bd0f23be51a0a0272a28d
+  reward_drift_svg: fig1_reward_drift_four_options.svg
+  reward_drift_svg_sha256: 30190f442840a4d7486aa3c00883f3896da244d03767730dd0f4ca90e6bd7891
+geometry:
+  reward_rate: 86 x 48 mm
+  reward_drift: 86 x 25 mm
+validation:
+  raw_schedule_cells: 8
+  raw_schedule_trials_per_cell: 250
+  maximum_probability_error: 0.0
+  reward_rate_cells: 8
+  reward_rate_sessions_per_cell: 50
+  reward_rate_trials_per_cell: 250
+  minimum_pdf_text_pt: 5.0
+  collision_failures: 0
+  collision_warnings: 0
+  visual_review: passed
+lifecycle_note: >-
+  Figure placement and source-table provenance are recorded. This task-premise
+  display changes no fitted result or scientific claim.

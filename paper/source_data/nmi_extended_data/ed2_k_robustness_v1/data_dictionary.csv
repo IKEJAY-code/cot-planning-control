@@ -1,0 +1,5 @@
+panel,field,definition
+panel_a,mbr_magnitude_mean_abs_logit,Mean absolute Stage-1 logit contribution from transition-based planning across held-out CoT trials
+panel_b,mbr_top_two_trial_fraction,Fraction of held-out CoT trials on which planning ranked first or second among four absolute controller contributions
+panel_c,host fraction,Fraction of total absolute planning contribution occurring on trials assigned to a policy mode led by the named controller
+panel_c,planning_led_modes,Number of fit-local CoT policy modes in which planning had the largest training-set functional influence

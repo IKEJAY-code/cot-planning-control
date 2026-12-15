@@ -1,0 +1,53 @@
+schema_version: 1
+model_version: model-v2
+issue: 6
+artifact_id: model-v2-synthetic-recovery-v1
+frozen_config: model_v2_frozen.yaml
+output_root: ${ARTIFACT_ROOT}/model-v2-recovery-runs
+run_slug: 20260910_6_model-v2-synthetic-recovery
+
+selected_k_provenance:
+  artifact_id: model-v2-primary-20260831
+  relative_root: model-v2-runs/20260831_6_model-v2_01e2c45/cells
+  nested_summary_combined_sha256: eca863a29ca620aecc91b471bce371b646763067b1f18d533b30ca4bc2a640b0
+  distinct_full_model_k: [1, 3, 4, 5, 6]
+
+execution:
+  resume: true
+  continue_after_failed_replicate: true
+  require_clean_worktree_for_full: true
+
+state_recovery:
+  signals: [moderate, strong]
+  k_values: [1, 3, 4, 5, 6]
+  replicates_per_cell: 50
+  candidate: full
+  starts: 50
+  maxiter: 5000
+
+delta_cvll_recovery:
+  signals: [no_mbr, strong_mbr]
+  generating_k: 3
+  replicates_per_signal: 100
+  k_candidates: [1, 2, 3, 4, 5, 6]
+  inner_starts: 20
+  outer_starts: 50
+  maxiter: 5000
+  bootstrap_replicates: 10000
+  bootstrap_seed_rule: frozen_bootstrap_seed_plus_replicate_modulo_2_32
+
+smoke:
+  state:
+    signal: strong
+    k: 3
+    replicate: 0
+    starts: 2
+    maxiter: 500
+  delta_cvll:
+    signal: strong_mbr
+    replicate: 0
+    k_candidates: [2, 3]
+    inner_starts: 2
+    outer_starts: 3
+    maxiter: 500
+    bootstrap_replicates: 1000

@@ -1,0 +1,43 @@
+{
+  "issue": 46,
+  "figure": "ExtendedDataFigure3",
+  "schema_version": 1,
+  "status": "frozen_source_data",
+  "upstream_artifact_id": "model-v2-planning-representation-v5-20260907",
+  "upstream_files": {
+    "single_real_minus_circular_shift.csv": {
+      "sha256": "9526c74045d0c864d22977c7a4c97276960826385d53b3a866e1ef1d359fde09",
+      "rows": 75
+    },
+    "session_single_sufficient.csv": {
+      "sha256": "96da8797b26d48ab209572926368a380ce2020061c05adefec91459af2774fae",
+      "rows": 6000
+    },
+    "validation.json": {
+      "sha256": "e151306fd154ebfabb6f976fdb83857f31c40f6c26e3ec8346d7b01fb48e98eb"
+    }
+  },
+  "coverage": {
+    "models": 4,
+    "targets": 4,
+    "checkpoints": 3,
+    "matched_clusters": 50,
+    "trials_per_model_condition_checkpoint": 12500
+  },
+  "analysis": {
+    "baseline_profile": "technical_temporal",
+    "negative_control": "within-session non-zero circular shift",
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20260912,
+    "bootstrap_unit": "matched_global_session_environment_seed_cluster",
+    "model_refitting_performed": false,
+    "probe_refitting_performed": false
+  },
+  "checks": {
+    "upstream_validation_passed": true,
+    "complete_summary_coverage": true,
+    "complete_session_coverage": true,
+    "matched_cluster_coverage": true,
+    "finite_values": true
+  }
+}

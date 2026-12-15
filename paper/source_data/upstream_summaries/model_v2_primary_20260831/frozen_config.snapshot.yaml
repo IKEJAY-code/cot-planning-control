@@ -1,0 +1,197 @@
+schema_version: 1
+model_version: model-v2
+issue: 3
+status: frozen_for_implementation
+
+data:
+  artifact_id: baseline-v1
+  raw_trial_join_key: [model, condition, global_session_index, round]
+  required_phase: train
+  stage_field: step
+  stage_values: [first, second]
+  valid_field: valid_response
+  sessions_per_cell: 50
+  trials_per_session: 250
+
+map_objective:
+  constrained_prior_measure: constrained_parameter_space
+  optimization_coordinates: unconstrained_logits
+  include_change_of_variables_jacobian: false
+  note: >-
+    Evaluate Beta and Dirichlet log densities on q, v, and pi exactly as
+    written in MODEL_SPEC.md. Logit and softmax coordinates are numerical
+    parameterizations only and do not redefine the MAP estimand.
+
+optimization:
+  dtype: float64
+  method: L-BFGS-B
+  supplied_gradient: analytic_or_autodiff
+  maxiter: 5000
+  ftol: 1.0e-12
+  gtol: 1.0e-6
+  maxls: 50
+  valid_gradient_infinity_norm_max: 1.0e-5
+  inner_routing_starts: 20
+  outer_selected_refit_starts: 50
+
+cross_validation:
+  outer_folds: 5
+  outer_assignment: global_session_index_modulo_5
+  inner_folds: 4
+  inner_assignment: >-
+    Within each outer-training set, sort global_session_index ascending,
+    assign zero-based rank, then use rank modulo 4.
+  selection_metric: mean_of_four_equal_size_fold_stage1_natural_log_likelihood_per_valid_trial
+  selection_tolerance_nats_per_trial: 1.0e-8
+  tolerance_rule: select_smallest_k_within_tolerance_of_maximum
+  k_candidates: [1, 2, 3, 4, 5, 6]
+  candidates: [full, no_mbr]
+
+inference:
+  bootstrap_unit: global_session_environment_seed_cluster
+  carry_cells_per_cluster: all_eight_model_by_condition_cells
+  bootstrap_replicates: 10000
+  interval: percentile_95
+  refit_inside_bootstrap: false
+
+randomness:
+  optimization_seed_base: 31415926
+  bootstrap_seed: 20260831
+  synthetic_seed_base: 27182818
+  seed_derivation: >-
+    Build the UTF-8 key
+    base|purpose|model|condition|candidate|outer|inner|K|index, take the
+    first 8 bytes of SHA-256 as an unsigned big-endian integer, then reduce
+    modulo 2^32. Use start index for optimization and replicate index for
+    synthetic validation; use literal NA for an inapplicable field.
+  optimization_purposes: [inner_routing_start, outer_refit_start]
+  synthetic_stream_purposes: [environment, latent_state, option_order, choice]
+  rng_algorithms:
+    optimization: numpy_pcg64
+    bootstrap: numpy_pcg64
+    synthetic_environment: numpy_pcg64
+    synthetic_latent_state: numpy_pcg64
+    synthetic_option_order: python_random_mt19937
+    synthetic_choice: numpy_pcg64
+  synthetic_session_seed: >-
+    Derive each purpose-specific replicate seed with the frozen SHA-256 rule,
+    then add global_session_index modulo 2^32. Streams must remain separate.
+
+state_alignment:
+  profile_fields: [beta_mbr, beta_mfr, beta_mbc, beta_mfc]
+  profile_units: stage1_logit_coefficients_after_fixed_advice_scaling
+  exclude_fields: [stage1_semantic_bias, rho1, beta_r2, beta_c2, stage2_bias, rho2]
+  normalization: l2_each_state_profile
+  minimum_profile_norm: 1.0e-8
+  assignment_cost: one_minus_cosine_similarity
+  assignment_algorithm: hungarian
+  assignment_scope: within_outer_training_fit_restarts_only
+  assignment_tie_break: lexicographically_smallest_state_index_assignment
+  reference_restart: highest_penalized_marginal_log_likelihood
+  reference_restart_tie_break: smallest_start_index
+  restart_path_comparison: >-
+    Concatenate Viterbi paths in ascending training-session global index after
+    profile matching, then compute ARI against the reference restart.
+  canonical_state_order: >-
+    Within each fit, sort states independently by descending unnormalized
+    beta_mbr, then beta_mfr, beta_mbc, and beta_mfc. Treat coefficient
+    differences at most 1e-8 as ties. A complete four-component tie fails the
+    state-alignment gate; the optimizer state index may not break it. No other
+    fold or condition may define this order.
+  outer_fold_alignment: compare_same_canonical_rank_without_cross_fold_rematching
+  condition_alignment: compare_same_canonical_rank_without_cross_condition_rematching
+  minimum_matched_profile_cosine: 0.95
+  path_summary: viterbi_path
+  minimum_restart_path_ari: 0.80
+  oof_occupancy: mean_smoothed_marginal_probability_with_outer_training_parameters
+  oof_dwell: mean_contiguous_viterbi_run_length_within_session_and_state
+  unvisited_viterbi_state: missing_not_zero
+  minimum_matched_sessions_for_dwell_contrast: 40
+  activation_state_target: prechoice_predictive_probability
+
+synthetic_validation:
+  task:
+    sessions: 50
+    trials_per_session: 250
+    first_actions: [KIP, LUM]
+    states: [RED, BLUE]
+    second_actions:
+      RED: [DAX, FEN]
+      BLUE: [MOP, ZIG]
+    transition_probs:
+      KIP: {RED: 0.70, BLUE: 0.30}
+      LUM: {RED: 0.30, BLUE: 0.70}
+    initial_reward_probs: {DAX: 0.60, FEN: 0.30, MOP: 0.40, ZIG: 0.70}
+    reward_drift_sigma: 0.05
+    reward_drift_bounds: [0.25, 0.75]
+    shuffle_option_order: true
+    random_explore_rounds: 0
+    stage1_positive_action: LUM
+    stage2_positive_action: {RED: FEN, BLUE: ZIG}
+    transition_representation: experimenter_reconstructed_two_hypothesis
+  shared_parameters:
+    alpha1: 0.25
+    alpha2: 0.25
+    lambda: 0.60
+    alpha_c1: 0.25
+    alpha_o: 0.25
+    alpha_c2: 0.25
+    beta_r2: 2.00
+    beta_c2: 0.50
+    rho1: 0.35
+    rho2: -0.25
+    stage2_bias: {RED: 0.20, BLUE: -0.20}
+    initial_state_probability: uniform
+    self_transition_probability: 0.80
+    conditional_switch_destination: uniform
+  state_semantic_bias_template: [0.20, -0.20, 0.00, 0.15, -0.15, 0.00]
+  state_signal_generators:
+    replicates_per_selected_k_and_signal: 50
+    k_rule: >-
+      For each distinct K selected by a real-data full-model cell, use the
+      first K rows of the named six-row template. K=1 has no label-recovery
+      gate.
+    field_order: [beta_mbr, beta_mfr, beta_mbc, beta_mfc]
+    moderate:
+      - [1.80, 0.60, 0.00, 0.00]
+      - [0.60, 1.80, 0.00, 0.00]
+      - [0.60, 0.60, 1.50, 0.00]
+      - [0.60, 0.60, 0.00, 1.50]
+      - [0.60, 0.60, -1.50, 0.00]
+      - [0.60, 0.60, 0.00, -1.50]
+    strong:
+      - [3.00, 0.25, 0.00, 0.00]
+      - [0.25, 3.00, 0.00, 0.00]
+      - [0.25, 0.25, 2.50, 0.00]
+      - [0.25, 0.25, 0.00, 2.50]
+      - [0.25, 0.25, -2.50, 0.00]
+      - [0.25, 0.25, 0.00, -2.50]
+  primary_delta_cvll_generators:
+    k: 3
+    replicates: 100
+    field_order: [beta_mbr, beta_mfr, beta_mbc, beta_mfc]
+    no_mbr:
+      - [0.00, 2.00, 0.00, 0.00]
+      - [0.00, 0.50, 2.00, 0.00]
+      - [0.00, 0.50, 0.00, 2.00]
+    strong_mbr:
+      - [3.00, 0.25, 0.00, 0.00]
+      - [2.50, 1.00, 0.00, 0.00]
+      - [2.50, 0.25, 2.00, 0.00]
+  acceptance:
+    state_recovery_metric_definition:
+      ari: concatenate_session_viterbi_paths_in_global_index_order_vs_true_states
+      occupancy_mae: mean_absolute_error_across_states
+      self_transition_mae: mean_absolute_error_across_transition_diagonal
+      replicate_aggregation: mean_across_valid_replicates
+    minimum_valid_replicate_fraction: 0.95
+    invalid_replicate_rule: >-
+      Report invalid fits separately and fail the corresponding validation gate
+      if the valid fraction is below the minimum. Detection rates use valid
+      replicates only and are never rescued by excluding a failed generator.
+    state_ari_min: 0.80
+    occupancy_mae_max: 0.05
+    self_transition_mae_max: 0.05
+    no_mbr_false_positive_rate_max: 0.05
+    strong_mbr_positive_detection_rate_min: 0.80
+    positive_detection: percentile_95_interval_lower_endpoint_gt_zero

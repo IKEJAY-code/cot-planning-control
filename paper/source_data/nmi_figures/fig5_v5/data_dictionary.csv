@@ -1,0 +1,9 @@
+field,unit,definition
+corrected_absolute_incremental_r2,ratio,Real minus circular-shift held-out absolute incremental R2.
+absolute_incremental_r2,ratio,(SSE_baseline - SSE_activation) / target SST.
+direct_reasoning_absolute_incremental_r2,ratio,(SSE_best_pre - SSE_best_pre_plus_post) / target SST.
+target SST,squared target units,Sum over outer-test trials of squared target deviations from the outer-training target mean.
+behavior_delta_cvll_mbr_per_trial,natural-log nats per valid Stage-1 trial,"Held-out Stage-1 CVLL(full) minus CVLL(independently refitted no-planning model), divided by valid held-out trials."
+estimate_percent_target_variance,percentage points,One hundred times the corrected incremental R2.
+behavior_nats_per_100_trials,natural-log nats per 100 valid Stage-1 trials,One hundred times delta_cvll_mbr_stage1_per_trial; display transformation only.
+n_clusters,matched clusters,Global-session/environment-seed clusters resampled for uncertainty.

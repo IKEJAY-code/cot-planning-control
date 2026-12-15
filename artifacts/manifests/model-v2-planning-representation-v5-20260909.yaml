@@ -1,0 +1,57 @@
+artifact_id: model-v2-planning-representation-v5-20260909
+status: validated
+kind: model_v2_planning_representation_nested_oof_decoding
+description: >-
+  Four-architecture nested OOF decoding of transition-based planning values,
+  including matched circular-shift controls, direct post-reasoning increments,
+  history-rich baselines and an independent reconstruction of all sufficient
+  statistics and bootstrap estimands.
+scope:
+  issue: 32
+  models: [qwen3_14b, gemma4_12b, glm47_flash, qwen35_35b_a3b]
+  matched_clusters: 50
+  trials_per_session: 250
+  completed_jobs: 340
+  prediction_files: 680
+  single_session_rows: 6000
+  paired_session_rows: 800
+producer:
+  git_commit: 6083832ea8c20484c2c85f3d9ded140ad4a2fb71
+  run_id: 20260907_32_planning-representation-v5_6083832
+  config: repo://configs/model_v2_planning_representation_v5_frozen.yaml
+auditor:
+  git_commit: 45a2b1011194c2d8f9933c48c15d2c999a6a953a
+  command: >-
+    uv run python scripts/activation_v3/audit_v5_run.py --run-root
+    ${ARTIFACT_ROOT}/model-v2-planning-representation-runs/
+    20260907_32_planning-representation-v5_6083832 --summary-name summary_v5_r1
+    --output-name independent_audit_v5_r2
+inputs:
+  - artifact_id: model-v2-activation-20260902
+    uri: external://llm-two-step-policy-dynamics/model-v2-activation-runs/20260902_17_activation_58c0cd2
+  - artifact_id: model-v2-primary-20260831
+    uri: external://llm-two-step-policy-dynamics/model-v2-runs/20260831_6_model-v2_01e2c45
+outputs:
+  uri: external://llm-two-step-policy-dynamics/model-v2-planning-representation-runs/20260907_32_planning-representation-v5_6083832
+  production_summary: summary_v5_r1
+  independent_audit: independent_audit_v5_r2
+validation:
+  result: pass
+  numerical_tolerance: 1.0e-10
+  maximum_session_difference: 5.684341886080802e-14
+  maximum_cell_contrast_bootstrap_difference: 5.551115123125783e-16
+  denominator: sum_outer_test((target-outer_training_target_mean)^2)
+  single_estimand: (SSE_baseline-SSE_activation)/SST_target
+  paired_estimand: (SSE_best_pre-SSE_best_pre_plus_post)/SST_target
+  uncertainty: >-
+    10000 percentile bootstrap resamples of matched
+    global-session/environment-seed clusters using ratios of resampled sums
+  exclusions: 0
+source_data:
+  producer_git_commit: 94c0abbd0bd9ca40f2e6c4c83a31baea24420224
+  path: repo://paper/source_data/nmi_figures/fig5_v5
+  validation: repo://paper/source_data/nmi_figures/fig5_v5/validation.json
+claim_boundary: >-
+  Supports linear availability and behavioural deployment as separable
+  estimands. Does not establish causal use, a localized module or a unique
+  representational code.

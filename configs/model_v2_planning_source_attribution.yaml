@@ -1,0 +1,45 @@
+schema_version: 1
+run_kind: model_v2_planning_source_attribution
+issue: 33
+status: frozen_for_execution
+
+fixed_k_analysis_config: model_v2_fixed_k5_analysis.yaml
+primary_run:
+  artifact_id: model-v2-primary-20260831
+  root: ${ARTIFACT_ROOT}/model-v2-runs/20260831_6_model-v2_01e2c45
+fixed_k5_run:
+  artifact_id: model-v2-fixed-k5-20260903
+  root: ${ARTIFACT_ROOT}/model-v2-fixed-k5-runs/20260903_24_fixed-k5_bc9e27f
+output:
+  artifact_id: model-v2-planning-source-20260907
+  root: ${ARTIFACT_ROOT}/model-v2-planning-source-analyses
+
+analysis:
+  models:
+    - hosted_vllm/qwen3-14b
+    - hosted_vllm/gemma-4-12b-it
+    - hosted_vllm/glm-4.7-flash
+    - hosted_vllm/qwen3.5-35b-a3b
+  conditions: [nocot, cot]
+  outer_folds: [0, 1, 2, 3, 4]
+  controllers: [MBr, MFr, MBc, MFc]
+  primary_topology: independently_inner_selected_k
+  topology_bridge: fixed_k5_full_model
+  state_archetype_source: outer_training_smoothed_posterior_weighted_mean_absolute_influence
+  state_attribution_posterior: outer_test_prechoice_predictive
+  direction_tolerance_logit: 1.0e-12
+  closure_tolerance: 1.0e-10
+
+uncertainty:
+  unit: matched_global_session_environment_seed_cluster
+  aggregation: equal_session_within_model_then_equal_model
+  interval: percentile_95
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260907
+
+reporting:
+  state_labels_are_fit_local: true
+  cross_model_state_identity: forbidden
+  delta_ll_state_attribution: descriptive_bookkeeping_only
+  fold_as_independent_unit: forbidden
+  refit_models: false

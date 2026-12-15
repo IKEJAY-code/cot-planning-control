@@ -1,0 +1,7 @@
+panel,field,definition
+panel_a,mean_gain_nats_per_trial,Mean inner-held-out Stage-1 LL/trial gain over K=1 across outer-training splits
+panel_a,min_gain_nats_per_trial,Minimum descriptive gain across the five outer-training splits
+panel_a,max_gain_nats_per_trial,Maximum descriptive gain across the five outer-training splits
+panel_b,selected_k,K selected by inner CV within the corresponding outer-training split
+panel_c,stage1_ll_per_trial,Natural-log held-out Stage-1 likelihood divided by held-out trials
+panel_c,geometric_mean_probability_observed_choice,"exp(stage1_ll_per_trial), the geometric mean probability assigned to the observed held-out action"

@@ -1,0 +1,76 @@
+schema_version: 2
+issue: 23
+figure: 2
+lifecycle_status: completed
+paper_facing: false
+
+sources:
+  baseline:
+    artifact_id: baseline-v1
+    behavior_relative_path: baseline-v1/behavior
+    checksum_relative_path: baseline-v1/checksums/behavior.sha256
+    checksum_manifest_sha256: 4ecde5cc48410441e38dea36504a44952368056ad6c036cdc962078c44ffcb4d
+  model_v2:
+    artifact_id: model-v2-primary-20260831
+    run_relative_path: model-v2-runs/20260831_6_model-v2_01e2c45
+    checksum_manifest_sha256: 1fa80189ba4d18d701edc06e74e0dd215c45380159371da797d8c6bda2e9cabf
+  planning:
+    artifact_id: figure2-source-data-20260902
+    run_relative_path: figure-source-data/20260902_20_figure2-source-data_508a804
+    session_file: figure2_planning_session.csv
+    session_sha256: 5dfbbafb735c71329739fcca3f0397fbfdb1abfdf6e04cbedf95b131d77844a7
+    summary_file: figure2_planning_summary.csv
+    summary_sha256: deb9f3ac3f55ff8ffaf7b610232b1d522e052b4fa9b85b9db36c956e9a14c940
+
+design:
+  sessions_per_cell: 50
+  trials_per_session: 250
+  stay_trials_per_session: 249
+  outer_folds: 5
+  conditions: [nocot, cot]
+  models:
+    - raw_id: hosted_vllm/qwen3-14b
+      id: qwen3_14b
+      display: Qwen3-14B
+      behavior_file: qwen3_14b.jsonl
+    - raw_id: hosted_vllm/gemma-4-12b-it
+      id: gemma4_12b
+      display: Gemma4-12B
+      behavior_file: gemma4_12b.jsonl
+    - raw_id: hosted_vllm/glm-4.7-flash
+      id: glm47_flash
+      display: GLM-4.7-Flash
+      behavior_file: glm47_flash.jsonl
+    - raw_id: hosted_vllm/qwen3.5-35b-a3b
+      id: qwen35_35b_a3b
+      display: Qwen3.5-35B-A3B
+      behavior_file: qwen35_35b_a3b.jsonl
+  controllers:
+    - id: mbr
+      display: Transition-based planning (MBr)
+      target_index: 0
+    - id: mfr
+      display: Past-outcome learning (MFr)
+      target_index: 1
+    - id: mbc
+      display: Visited-state history (MBc)
+      target_index: 2
+    - id: mfc
+      display: Repeated-choice history (MFc)
+      target_index: 3
+  dominance_comparators: [mfr, mfc]
+
+bootstrap:
+  unit: global_session_environment_seed_cluster
+  replicates: 10000
+  seed: 20260831
+  interval: percentile_95
+  null_p_value: centered_matched_cluster_bootstrap_two_sided
+  cellwise_multiplicity: holm_four_previous_trial_types
+  computational_multiplicity: none_single_prespecified_difference_in_differences
+
+numerics:
+  absolute_tolerance: 1.0e-12
+  advice_tolerance: 1.0e-12
+  identity_tolerance: 1.0e-10
+

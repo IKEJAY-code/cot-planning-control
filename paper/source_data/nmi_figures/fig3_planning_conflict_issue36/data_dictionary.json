@@ -1,0 +1,33 @@
+{
+  "figure": 3,
+  "issue": 36,
+  "figure_level_claim": "When planning and other learned strategies disagree, planning shifts fitted choice probability toward its recommendation but usually does not control the final choice.",
+  "primary_condition": "cot",
+  "input_topology": "independently inner-selected and refitted selected-K OOF fits",
+  "panels": {
+    "a": {
+      "estimand": "fraction of CoT trials with opposite signed MBr and combined non-MBr contributions",
+      "unit": "held-out Stage-1 trial"
+    },
+    "b": {
+      "estimand": "OOF probability assigned to the MBr-recommended action under full and no-MBr architectures; paired difference",
+      "unit": "held-out conflict trial"
+    },
+    "c": {
+      "estimand": "fraction of observed choices following the MBr recommendation",
+      "unit": "held-out conflict trial"
+    },
+    "d": {
+      "estimand": "mutually exclusive full/no-MBr predicted-decision categories",
+      "unit": "held-out conflict trial"
+    }
+  },
+  "aggregation": "pooled conditional estimand within model, then equal mean of four models",
+  "uncertainty": "10,000-replicate matched global-session/environment-seed cluster percentile bootstrap",
+  "independent_unit": "matched global-session/environment-seed cluster",
+  "model_refitting_performed": false,
+  "exclusions": {
+    "trials_before": 100000,
+    "trials_after": 100000
+  }
+}

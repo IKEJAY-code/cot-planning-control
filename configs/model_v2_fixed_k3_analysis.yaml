@@ -1,0 +1,48 @@
+schema_version: 1
+run_kind: model_v2_fixed_k3_deep_analysis
+issue: 35
+status: frozen_for_execution
+
+fixed_k_refit_config: model_v2_fixed_k3_refits.yaml
+fixed_k_run:
+  artifact_id: model-v2-fixed-k3-20260908
+  root: ${ARTIFACT_ROOT}/model-v2-fixed-k3-runs/20260908_35_fixed-k3_302ef96
+primary_run:
+  artifact_id: model-v2-primary-20260831
+  root: ${ARTIFACT_ROOT}/model-v2-runs/20260831_6_model-v2_01e2c45
+fixed_k5_analysis:
+  artifact_id: model-v2-fixed-k5-analysis-20260903
+  root: ${ARTIFACT_ROOT}/model-v2-fixed-k5-analyses/20260903_24_k5-deep_eadbce8
+output_root: ${ARTIFACT_ROOT}/model-v2-fixed-k3-analyses
+
+analysis:
+  candidate: full
+  k: 3
+  outer_folds: [0, 1, 2, 3, 4]
+  controllers: [MBr, MFr, MBc, MFc]
+  primary_near_optimal_objective_distance_per_training_trial: 0.0001
+  sensitivity_objective_distances_per_training_trial: [0.0001, 0.0005, 0.001]
+  restart_profile_minimum_cosine: 0.95
+  restart_path_minimum_ari: 0.80
+  restart_required_stable_fraction: 0.80
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260908
+
+state_archetype:
+  definition: >-
+    On outer-training trials only, compute each state's smoothed-posterior-weighted
+    mean absolute beta-times-advice contribution for MBr, MFr, MBc and MFc. The
+    largest component supplies a descriptive broad archetype. Ties fail closed.
+  tie_tolerance: 1.0e-12
+  allowed_use: descriptive_restart_and_cross_model_diagnostic
+  shared_state_identity: blocked_pending_external_validation
+
+reporting:
+  controller_scope: prechoice_predictive_posterior_weighted_oof
+  dynamic_scope: descriptive_smoothed_or_viterbi_oof
+  independent_unit: matched_global_session_environment_seed_cluster
+  aggregation: equal_cluster_within_equal_model
+  uncertainty: matched_cluster_percentile_bootstrap
+  restart_intervals: deterministic_all_admissible_solution_envelopes_not_confidence_intervals
+  selected_k_remains_primary_for_planning_estimand: true
+  fixed_k5_remains_high_resolution_robustness: true

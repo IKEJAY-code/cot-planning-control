@@ -1,0 +1,37 @@
+{
+  "command": [
+    "/data0/zhuoxu/yujie/GHOST/llm-two-step-policy-dynamics/.worktree/model-v2-impl/.venv/bin/model-v2",
+    "run",
+    "/data0/zhuoxu/yujie/GHOST/artifacts/llm-two-step-policy-dynamics/model_v2_primary_workers8.yaml"
+  ],
+  "completed_at_utc": "2026-09-01T12:52:23.495647+00:00",
+  "created_at_utc": "2026-08-31T06:29:55.482216+00:00",
+  "execution_profile": "primary",
+  "frozen_config": "/data0/zhuoxu/yujie/GHOST/llm-two-step-policy-dynamics/.worktree/model-v2-impl/configs/model_v2_frozen.yaml",
+  "frozen_config_sha256": "ff582566f479e822d90519502817477061d628f5f966c9048bbcb38254b83905",
+  "frozen_config_snapshot": "frozen_config.snapshot.yaml",
+  "git": {
+    "commit": "01e2c4567fb5c8c8f70b4a90d82c6040b06f4985",
+    "dirty": false,
+    "short_commit": "01e2c45"
+  },
+  "input_artifact_id": "baseline-v1",
+  "issue": 6,
+  "model_version": "model-v2",
+  "packages": {
+    "jax": "0.11.1",
+    "jaxlib": "0.11.1",
+    "numpy": "2.4.6",
+    "pandas": "3.0.3",
+    "pyyaml": "6.0.3",
+    "scipy": "1.17.1"
+  },
+  "paper_eligible": true,
+  "platform": "Linux-6.8.0-48-generic-x86_64-with-glibc2.35",
+  "python": "3.12.13 (main, Apr 14 2026, 14:29:00) [Clang 22.1.3 ]",
+  "run_config": "/data0/zhuoxu/yujie/GHOST/artifacts/llm-two-step-policy-dynamics/model_v2_primary_workers8.yaml",
+  "run_config_sha256": "2c8dc7222131587cd5b9be3d5a964705c926f4641bbbdc2409b11574fbdf7cac",
+  "run_config_snapshot": "run_config.snapshot.yaml",
+  "schema_version": 1,
+  "status": "completed"
+}

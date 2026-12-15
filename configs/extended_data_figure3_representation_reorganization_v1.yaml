@@ -1,0 +1,81 @@
+schema_version: 1
+issue: 46
+figure: ExtendedDataFigure3
+prototype: true
+paper_facing: false
+
+source:
+  upstream_artifact_id: model-v2-planning-representation-v5-20260907
+  upstream_relative_dir: model-v2-planning-representation-runs/20260907_32_planning-representation-v5_6083832/summary_v5_r1
+  derived_dir: paper/source_data/nmi_extended_data/ed3_representation_reorganization_v1
+
+analysis:
+  baseline_profile: technical_temporal
+  negative_control_contrast: real_minus_circular_shift
+  bootstrap_replicates: 10000
+  bootstrap_seed: 20260912
+  bootstrap_unit: matched_global_session_environment_seed_cluster
+
+canvas:
+  width_mm: 180
+  height_mm: 88
+  dpi: 300
+  font_pt: 6.2
+  panel_label_pt: 9.0
+
+palette:
+  nocot: "#C58B57"
+  cot_pre: "#9FC3DB"
+  cot_post: "#3F7FAE"
+  planning: "#4267A9"
+  reward_learning: "#2A9D8F"
+  reached_state: "#E0A02B"
+  previous_choice: "#D36F45"
+  text: "#202326"
+  muted: "#697078"
+  light: "#D8DDE1"
+
+models:
+  - key: qwen3_14b
+    label: Qwen3-14B
+    marker: o
+  - key: gemma4_12b
+    label: Gemma4-12B
+    marker: s
+  - key: glm47_flash
+    label: GLM-4.7-Flash
+    marker: ^
+  - key: qwen35_35b_a3b
+    label: Qwen3.5-35B-A3B
+    marker: D
+
+checkpoints:
+  - key: nocot_assistant
+    condition: nocot
+    checkpoint: assistant
+    label: No-CoT\nanswer start
+    color_key: nocot
+  - key: cot_assistant
+    condition: cot
+    checkpoint: assistant
+    label: CoT before\nreasoning
+    color_key: cot_pre
+  - key: cot_think_end
+    condition: cot
+    checkpoint: think_end
+    label: CoT after\nreasoning
+    color_key: cot_post
+
+targets:
+  - key: advice_mbr
+    label: Planning value
+    color_key: planning
+  - key: advice_mfr
+    label: Reward-learning value
+    color_key: reward_learning
+  - key: advice_mbc
+    label: Reached-state history
+    color_key: reached_state
+  - key: advice_mfc
+    label: Previous-choice history
+    color_key: previous_choice
