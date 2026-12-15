@@ -10,7 +10,7 @@ from pathlib import Path
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 OUTPUT = ROOT / "paper/source_data/nmi_figures/fig3_planning_conflict_issue36"
 ANALYSIS_RELATIVE = Path(
     "model-v2-planning-conflict-analyses/20260908_36_planning-conflict_699ff51"

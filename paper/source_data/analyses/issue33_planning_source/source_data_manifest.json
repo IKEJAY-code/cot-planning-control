@@ -1,0 +1,19 @@
+{
+  "analysis_checksum_manifest_sha256": "b041a7497af68bf02e0f54d0621be430cc18a066ea89b73220a1e8fa0ceea643",
+  "cross_model_state_identity_used": false,
+  "excluded_session_count": 0,
+  "files": {
+    "analysis_summary.json": "6777cbf5bbe9d6ea06f07ae28c7168c0bb2c288fdc740c70eca5fed879e554d4",
+    "closure_audit.csv": "793f7389456b00731b04aed5d0c05320bc64e107d6dd1d2226899d2ad8a13753",
+    "independent_validation.json": "e4faa02d5487af4925eaf313ddc4dd42f3a0eb0cdc80f4b098374c2d433db4ca",
+    "local_state_host_profiles.csv": "033345a46379e68e4cae1efe78f5b93199f256e5a67f414ecf97c5f57ff91f3e",
+    "matched_cluster_bootstrap.csv": "5834487868f4d750ce94d7429a7a1cb33058a7a106df6d55c459fafeff968c78",
+    "session_planning_source_attribution.csv": "4e8fbecb7a367d62dfa34646676000884721e904938d13bcca9ed8d5f62fb8b6"
+  },
+  "invalid_trial_count": 0,
+  "issue": 33,
+  "schema_version": 1,
+  "source_analysis": "external://llm-two-step-policy-dynamics/model-v2-planning-source-analyses/20260907_33_planning-source_b3c27bc",
+  "state_labels_are_fit_local": true,
+  "status": "frozen"
+}

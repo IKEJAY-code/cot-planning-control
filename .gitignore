@@ -19,6 +19,7 @@ venv/
 
 # Downloaded Hugging Face archives & large derived tables
 data_local/
+artifacts_local/
 paper/cot_trace_examples/moa_hmm_trial_dynamics_100k.csv.gz
 paper/source_data/nmi_figures/fig2_model_v2_dominance_20260902/figure2v2_bootstrap_draws.npz
 

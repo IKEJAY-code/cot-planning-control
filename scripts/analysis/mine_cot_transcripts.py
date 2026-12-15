@@ -349,7 +349,7 @@ def mine_all(zip_path: Path, out_dir: Path, write_excerpts: bool = True) -> None
                         continue
                     rw_cnt += 1
                     cot = curr1[2]
-                    if len(cot) < 50:
+                    if len(cot) < 20:
                         continue
                     stay = 1 if curr_a1 == prev_a1 else 0
                     plan_act = "LUM" if prev_a1 == "KIP" else "KIP"

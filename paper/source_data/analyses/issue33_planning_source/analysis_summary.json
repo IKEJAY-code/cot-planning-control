@@ -1,0 +1,17 @@
+{
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 20260907,
+  "excluded_session_count": 0,
+  "fixed_k5_fits": 40,
+  "fixed_k5_trial_rows": 100000,
+  "invalid_trial_count": 0,
+  "local_state_rows": 379,
+  "maximum_closure_error": 6.933342788784103e-14,
+  "model_refitting_performed": false,
+  "outer_fits": 80,
+  "selected_k_fits": 40,
+  "selected_k_trial_rows": 100000,
+  "session_rows": 800,
+  "status": "completed",
+  "trial_rows": 200000
+}

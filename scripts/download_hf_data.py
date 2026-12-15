@@ -20,7 +20,7 @@ import shutil
 from pathlib import Path
 from typing import Dict, List, Tuple
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
+REPO_ROOT = Path(__file__).resolve().parents[1]
 
 FIGURE_FILES: List[Tuple[str, Path]] = [
     ("archives/nmi_model_and_probe_results.zip", Path("data_local/nmi_model_and_probe_results.zip")),

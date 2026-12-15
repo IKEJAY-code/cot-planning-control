@@ -122,10 +122,13 @@ python scripts/analysis/extract_hmm_dynamics.py \
    reversal-llm two-step --config configs/two_step_devaluation_gemma4_12b_cot_50s.yaml
    ```
 2. **64-bit JAX Nested-CV MoA-HMM Fitting** (`docs/MODEL_SPEC.md`, `configs/`):
+   To reconstruct a verified local `ARTIFACT_ROOT` directly from the downloaded Hugging Face archives (including frozen `baseline-v1` SHA-256 verification):
    ```bash
-   export ARTIFACT_ROOT=/path/to/external_artifacts
+   python scripts/prepare_artifact_root.py --with-behavior --artifact-root artifacts_local
+   export ARTIFACT_ROOT="$PWD/artifacts_local"
+   model-v2 validate-data configs/model_v2_run.example.yaml
    CUDA_DEVICE_ORDER=PCI_BUS_ID CUDA_VISIBLE_DEVICES=0 \
-     model-v2 run --config configs/model_v2_frozen.yaml
+     model-v2 run configs/model_v2_run.example.yaml
    ```
    Conflict adjudication, planning-source attribution, and fixed-$K$ ($K=3, 5$)
    robustness refits use the corresponding configs in `configs/` and
@@ -173,6 +176,7 @@ All large frozen artifacts are hosted under **CC-BY-4.0** at
 │   └── cot_trace_examples/     # Compact derived CoT & fold-dwell tables + verbatim excerpts
 ├── scripts/
 │   ├── download_hf_data.py     # Hugging Face dataset downloader + SHA-256 verifier
+│   ├── prepare_artifact_root.py# Unpacks HF archives into a verified ARTIFACT_ROOT tree
 │   ├── reproduce_all_figures.py# One-command reproduction of all 11 manuscript figures
 │   ├── analysis/               # CoT transcript mining & HMM dynamics extraction scripts
 │   ├── figures/                # Final portable figure renderers (Figs. 1-6, ED 1-5) + builders/

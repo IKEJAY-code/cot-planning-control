@@ -54,7 +54,7 @@ MATCH_TOLERANCE = 1e-12
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[2])
+    parser.add_argument("--repo-root", type=Path, default=Path(__file__).resolve().parents[3])
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument(
         "--baseline-root",

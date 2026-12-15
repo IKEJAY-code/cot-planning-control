@@ -14,7 +14,7 @@ from pathlib import Path
 import pandas as pd
 
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 UPSTREAM = ROOT / "paper/source_data/analyses/issue33_planning_source"
 OUTPUT = ROOT / "paper/source_data/nmi_figures/fig4_planning_source_issue34"
 

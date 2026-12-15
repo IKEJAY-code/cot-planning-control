@@ -1,0 +1,32 @@
+{
+  "analysis_checksum_manifest_sha256": "b041a7497af68bf02e0f54d0621be430cc18a066ea89b73220a1e8fa0ceea643",
+  "analysis_root": "/data0/zhuoxu/yujie/GHOST/artifacts/llm-two-step-policy-dynamics/model-v2-planning-source-analyses/20260907_33_planning-source_b3c27bc",
+  "coverage": {
+    "excluded_sessions": 0,
+    "fixed_k5_trials": 100000,
+    "invalid_trials": 0,
+    "local_state_rows": 379,
+    "selected_k_trials": 100000,
+    "session_rows": 800,
+    "trial_rows": 200000
+  },
+  "errors": {
+    "maximum_bootstrap_reproduction_error": 3.3306690738754696e-16,
+    "maximum_figure2_delta_error": 6.933342788784103e-14,
+    "maximum_figure2_magnitude_error": 0.0,
+    "maximum_figure4_magnitude_error": 0.0,
+    "maximum_trial_host_closure_error": 8.881784197001252e-16,
+    "maximum_trial_to_session_delta_error": 9.103828801926284e-15,
+    "maximum_trial_to_session_mbr_error": 2.842170943040401e-14
+  },
+  "scientific_gates": {
+    "cross_model_state_identity_used": false,
+    "fixed_k5_cot_mbr_led_state_count": 0,
+    "model_refitting_performed": false,
+    "selected_k_cot_mbr_led_state_count": 0,
+    "state_labels_are_fit_local": true
+  },
+  "status": "validated",
+  "validated_at_utc": "2026-09-07T10:58:22.764873+00:00",
+  "validator_git_commit": "aeec2e6491e4c159f018e46f0d6fa79439b73fbc"
+}
