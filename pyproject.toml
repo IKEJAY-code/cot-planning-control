@@ -26,6 +26,7 @@ dependencies = [
 [project.optional-dependencies]
 download = [
   "huggingface_hub>=0.24",
+  "socksio>=1.0",
 ]
 model-v2 = [
   "jax[cpu]>=0.4.30",

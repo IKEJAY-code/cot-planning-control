@@ -115,6 +115,11 @@ def main() -> None:
     for remote_path, local_rel in targets:
         dest = REPO_ROOT / local_rel
         dest.parent.mkdir(parents=True, exist_ok=True)
+        if dest.exists() and remote_path in checksums:
+            existing_sha = sha256_file(dest)
+            if existing_sha == checksums[remote_path]:
+                print(f"Skipping {local_rel} (already present & SHA-256 verified: {existing_sha[:12]}...)")
+                continue
         print(f"Downloading {remote_path} -> {local_rel} ...")
         cached = Path(
             hf_hub_download(
