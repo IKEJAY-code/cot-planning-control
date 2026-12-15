@@ -373,9 +373,16 @@ def main() -> None:
     if args.validation_output.exists():
         raise FileExistsError(f"Refusing to overwrite validation output: {args.validation_output}")
     args.validation_output.mkdir(parents=True)
-    report["validator_git_commit"] = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], text=True
-    ).strip()
+    repo_root = Path(__file__).resolve().parents[2]
+    try:
+        report["validator_git_commit"] = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=repo_root,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        report["validator_git_commit"] = "unknown"
     (args.validation_output / "validation_report.json").write_text(
         json.dumps(report, indent=2, sort_keys=True)
     )

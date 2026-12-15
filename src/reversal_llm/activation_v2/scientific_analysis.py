@@ -364,14 +364,21 @@ def run_scientific_analysis(run_root: Path) -> Path:
     plot_depth_profiles(curves, temporary / "normalized_depth_profiles")
 
     output_paths = sorted(path for path in temporary.iterdir() if path.is_file())
+    try:
+        analysis_commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=Path(__file__).resolve().parents[3],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        analysis_commit = "unknown"
     validation = {
         "schema_version": 1,
         "issue": 17,
         "run_id": run_root.name,
         "source_audit_validation_sha256": _sha256(audit_root / "validation.json"),
-        "analysis_git_commit": subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[3], text=True
-        ).strip(),
+        "analysis_git_commit": analysis_commit,
         "primary_metric": "outer_session_heldout_partial_r2_vs_nuisance_plus_history",
         "primary_cross_condition_contrast": "cot_minus_nocot_assistant",
         "primary_within_cot_contrast": "cot_think_end_minus_assistant",

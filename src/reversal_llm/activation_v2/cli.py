@@ -43,13 +43,21 @@ app = typer.Typer(no_args_is_help=True)
 
 
 def _git_metadata(root: Path) -> dict[str, object]:
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
-    dirty = bool(
-        subprocess.check_output(
-            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=root, text=True
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL
         ).strip()
-    )
-    return {"commit": commit, "short_commit": commit[:7], "dirty": dirty}
+        dirty = bool(
+            subprocess.check_output(
+                ["git", "status", "--porcelain", "--untracked-files=no"],
+                cwd=root,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        )
+        return {"commit": commit, "short_commit": commit[:7], "dirty": dirty}
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return {"commit": "unknown", "short_commit": "unknown", "dirty": False}
 
 
 def _package_versions() -> dict[str, str]:

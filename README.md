@@ -25,7 +25,10 @@ transcript mining, and publication figure pipelines for:
 We recommend [`uv`](https://docs.astral.sh/uv/) (Python 3.11–3.12):
 
 ```bash
-# Core environment for figure reproduction, CoT/HMM analyses, and tests
+# Locked installation (exact tested versions via uv.lock):
+uv sync --extra download --extra model-v2 --extra dev
+
+# Or standard editable venv install:
 uv venv
 uv pip install -e ".[download,dev]"
 ```
@@ -102,6 +105,32 @@ python scripts/analysis/mine_cot_transcripts.py \
 python scripts/analysis/extract_hmm_dynamics.py \
     --zip data_local/nmi_model_and_probe_results.zip \
     --out-dir paper/cot_trace_examples
+
+# 3. Unpack archives and re-run all 5 independent numerical & bootstrap closure auditors (~30 s on CPU)
+python scripts/prepare_artifact_root.py --artifact-root artifacts_local
+export ARTIFACT_ROOT="$PWD/artifacts_local"
+
+python scripts/validation/validate_model_v2_planning_conflict.py \
+    --config configs/model_v2_planning_conflict.yaml \
+    --analysis-root "$ARTIFACT_ROOT/model-v2-planning-conflict-analyses/20260908_36_planning-conflict_699ff51" \
+    --output-root outputs/validation_conflict
+
+python scripts/validation/validate_model_v2_planning_source.py \
+    --analysis "$ARTIFACT_ROOT/model-v2-planning-source-analyses/20260907_33_planning-source_b3c27bc" \
+    --primary "$ARTIFACT_ROOT/model-v2-runs/20260831_6_model-v2_01e2c45" \
+    --fixed-analysis "$ARTIFACT_ROOT/model-v2-fixed-k5-analyses/20260903_24_k5-deep_eadbce8" \
+    --validation-output outputs/validation_source \
+    --source-data outputs/validation_source_freeze
+
+python scripts/validation/validate_model_v2_k3_venditto.py \
+    "$ARTIFACT_ROOT/model-v2-fixed-k3-venditto-analyses/20260909_35_venditto-k3_11337ed"
+
+python scripts/validation/validate_model_v2_k3_venditto_restarts.py \
+    "$ARTIFACT_ROOT/model-v2-fixed-k3-venditto-restart-diagnostics/20260909_35_venditto-restarts_54536e6"
+
+python scripts/activation_v3/audit_v5_run.py \
+    "$ARTIFACT_ROOT/model-v2-planning-representation-runs/20260907_32_planning-representation-v5_6083832" \
+    --output-dir outputs/validation_v5_probes
 ```
 
 ---

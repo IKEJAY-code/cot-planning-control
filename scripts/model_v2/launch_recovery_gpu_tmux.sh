@@ -18,7 +18,7 @@ if [[ -z "${ARTIFACT_ROOT:-}" ]]; then
   exit 2
 fi
 
-REPO_ROOT=$(git rev-parse --show-toplevel)
+REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 CONFIG=${REPO_ROOT}/configs/model_v2_recovery_issue6.yaml
 SESSION=model_v2_recovery_${PROFILE}_${PHASE}
 IFS=',' read -r -a GPUS <<< "${GPU_CSV}"

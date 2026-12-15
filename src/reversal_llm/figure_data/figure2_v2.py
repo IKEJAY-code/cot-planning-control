@@ -804,7 +804,12 @@ def _panel_index(config: Figure2V2Config) -> pd.DataFrame:
 
 
 def _git_commit(repo_root: Path) -> str:
-    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo_root, text=True).strip()
+    try:
+        return subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=repo_root, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return "unknown"
 
 
 def build_figure2_v2_source_data(

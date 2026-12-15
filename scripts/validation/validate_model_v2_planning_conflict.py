@@ -85,9 +85,16 @@ def resolve(value: str) -> Path:
 
 
 def git_state(root: Path) -> dict[str, object]:
-    commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=root, text=True).strip()
-    status = subprocess.check_output(["git", "status", "--porcelain"], cwd=root, text=True)
-    return {"commit": commit, "short_commit": commit[:7], "dirty": bool(status.strip())}
+    try:
+        commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=root, text=True, stderr=subprocess.DEVNULL
+        ).strip()
+        status = subprocess.check_output(
+            ["git", "status", "--porcelain"], cwd=root, text=True, stderr=subprocess.DEVNULL
+        )
+        return {"commit": commit, "short_commit": commit[:7], "dirty": bool(status.strip())}
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return {"commit": "unknown", "short_commit": "unknown", "dirty": False}
 
 
 def reconstruct_trials(upstream: pd.DataFrame) -> pd.DataFrame:

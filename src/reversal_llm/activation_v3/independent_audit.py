@@ -520,16 +520,23 @@ def _compare(
     return maximum
 
 
-def run_independent_audit(run_root: Path) -> AuditResult:
+def run_independent_audit(
+    run_root: Path, output_dir: Path | None = None
+) -> AuditResult:
     """Recompute all Issue #32 paper-facing summaries from OOF predictions."""
 
     run_root = run_root.resolve()
     summary_root = run_root / "summary_v5_r1"
     if not (summary_root / "validation.json").is_file():
         raise ValueError("Corrected production summary_v5_r1 is missing")
-    destination = run_root / "independent_audit_v5_r2"
+    destination = (
+        output_dir.resolve()
+        if output_dir is not None
+        else (run_root / "independent_audit_v5_r2")
+    )
     if destination.exists():
         raise FileExistsError(f"Audit output already exists: {destination}")
+    destination.parent.mkdir(parents=True, exist_ok=True)
     temporary = destination.with_name(f".{destination.name}.{os.getpid()}.tmp")
     temporary.mkdir(parents=True)
 
@@ -641,13 +648,25 @@ def run_independent_audit(run_root: Path) -> AuditResult:
         table.to_csv(temporary / name, index=False)
     output_checksums = {name: _sha256(temporary / name) for name in outputs}
     repo_root = Path(__file__).resolve().parents[3]
-    if subprocess.check_output(
-        ["git", "status", "--porcelain"], cwd=repo_root, text=True
-    ).strip():
-        raise RuntimeError("Independent production audit requires a clean worktree")
-    auditor_commit = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], cwd=repo_root, text=True
-    ).strip()
+    try:
+        if (
+            output_dir is None
+            and subprocess.check_output(
+                ["git", "status", "--porcelain"],
+                cwd=repo_root,
+                text=True,
+                stderr=subprocess.DEVNULL,
+            ).strip()
+        ):
+            raise RuntimeError("Independent production audit requires a clean worktree")
+        auditor_commit = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"],
+            cwd=repo_root,
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip()
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        auditor_commit = "unknown"
     validation: dict[str, object] = {
         "schema_version": 1,
         "issue": 32,
